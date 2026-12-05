@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="🍊제주여행🍊">
+<meta name="theme-color" content="#0a2238">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>🍊제주여행🍊</title>
+<style>
+:root{--ink:#111827;--mute:#6b7280;--blue:#2563eb;--amber:#d97706}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#0a2238;overflow:hidden;-webkit-text-size-adjust:100%}
+main{position:fixed;inset:0;overflow:hidden;background:#0a2238}
+#gl,#ov{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gl{touch-action:none;cursor:grab}
+#ov{pointer-events:none}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.glass{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);box-shadow:0 2px 10px rgba(5,20,40,.22);border:0}
+.bar{position:absolute;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));z-index:8;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.bar>*{pointer-events:auto}
+.title{border-radius:11px;padding:5px 10px;font-weight:800;font-size:12.5px;letter-spacing:-.2px;white-space:nowrap;line-height:1.25}
+.title small{font-weight:600;color:#4b5563;margin-left:5px;font-size:11px}
+.tabs{display:flex;gap:1px;border-radius:11px;padding:2px}
+.tab{touch-action:manipulation;border:0;background:transparent;border-radius:9px;padding:5px 9px;font:inherit;font-size:11.5px;font-weight:700;color:#6b7280;cursor:default}
+.tab.on{background:rgba(17,24,39,.88);color:#fff}
+.lg,.stay{display:none}
+.dock{position:absolute;left:0;right:0;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 26px);z-index:8;padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));pointer-events:none}
+#list{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px 0 16px;scroll-snap-type:x proximity;justify-content:safe center;pointer-events:auto;touch-action:pan-x;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#list::-webkit-scrollbar{display:none}
+.st{pointer-events:auto;flex:none;scroll-snap-align:center;display:flex;align-items:center;gap:7px;border-radius:12px;padding:5px 10px 5px 6px;font:inherit;text-align:left;cursor:pointer;color:var(--ink);touch-action:pan-x;-webkit-tap-highlight-color:transparent;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);border:0;box-shadow:0 7px 14px -4px rgba(255,255,255,.5);transition:background .15s,box-shadow .15s}
+.st.on{background:rgba(255,255,255,.96);box-shadow:0 9px 18px -3px rgba(255,255,255,.95)}
+.badge{flex:none;min-width:14px;color:var(--amber);font-size:15px;text-align:center;font-weight:800;line-height:1}
+.st b{display:block;font-size:12.5px;line-height:1.2;white-space:nowrap}
+.st small{display:block;font-size:10.5px;color:#4b5563;font-variant-numeric:tabular-nums;margin-top:1px;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.st small i{font-style:normal;font-weight:800;margin-right:4px}
+.st small i.fix{color:var(--amber)}
+.st small i.sug{color:var(--amber)}
+.det{position:absolute;left:50%;top:52%;z-index:8;width:min(360px,calc(100% - 20px));transform:translate(-50%,10px);opacity:0;pointer-events:none;border-radius:16px;padding:11px 13px;background:rgba(255,255,255,.86);transition:opacity .2s,transform .2s;max-height:50vh;overflow:auto}
+.det.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.det h3{margin:0;font-size:14.5px;letter-spacing:-.2px;display:flex;align-items:center;gap:7px;padding-right:30px}
+.det .meta{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px;font-size:11.5px}
+.chip{border-radius:999px;padding:3px 9px;background:rgba(17,24,39,.07);color:#334155;font-weight:700}
+.chip.ok{background:#dcfce7;color:#166534}
+.chip.unk{background:#fef3c7;color:#92400e}
+.chip.bad{background:#fee2e2;color:#991b1b}
+.det .ad{margin-top:7px;font-size:12px;color:#475569}
+.det .nt{margin-top:3px;font-size:12px;color:#475569;line-height:1.45}
+.links{display:flex;gap:6px;margin-top:9px}
+.links a{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--blue);text-decoration:none;border:0;border-radius:9px;padding:8px 0;background:rgba(244,248,255,.9)}
+.x{position:absolute;right:8px;top:8px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(17,24,39,.08);color:#475569;font-size:17px;line-height:1;cursor:pointer}
+.mapmsg{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:30px;color:#e2e8f0;font-size:14px;line-height:1.6;z-index:7}
+.mapmsg.show{display:grid}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#cfe3f5;font-size:14px;z-index:9;background:#0a2238}
+/* 핀 */
+.mk{position:absolute;left:0;top:0;width:0;height:0;pointer-events:auto;cursor:pointer;will-change:transform}
+.mk-shadow{display:none}
+.mk-stem{display:none!important;position:absolute;left:0;bottom:0;width:2px;height:34px;transform:translateX(-50%);background:linear-gradient(#0000,rgba(255,255,255,.85));border-radius:2px}
+.mk-dot{position:absolute;left:0;top:0;width:24px;height:24px;color:#ff9a1f;text-shadow:0 0 3px rgba(0,0,0,.9),0 0 7px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.85);transform:translate(-50%,-50%);display:grid;place-items:center;font-size:15px;font-weight:800;letter-spacing:-.5px}
+.mk-card{position:absolute;left:0;bottom:17px;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.88);border-radius:8px;padding:3px 9px;box-shadow:0 6px 12px -3px rgba(255,255,255,.55)}
+.mk-card b{display:block;font-size:12px;line-height:1.3;color:var(--ink);font-weight:700}
+.mk-card em{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:#111827;border-radius:6px;padding:1px 6px;margin-bottom:3px}
+.mk.sel{z-index:99999!important}
+.mk.sel .mk-dot{font-size:20px}
+.mk.sel .mk-card{background:#fff;box-shadow:0 8px 16px -3px rgba(255,255,255,.95)}
+#pins.far .mk-card,#pins.far .mk-stem{display:none}
+#pins.far .mk.sel .mk-card,#pins.far .mk.sel .mk-stem{display:block}
+.mk.dim{opacity:.18}
+.pill_off{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;background:rgba(255,255,255,.96);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.35);white-space:nowrap;display:none}
+.pill small{font-weight:600;color:var(--mute);margin-left:5px}
+#pins.far .pill_off{display:block}
+.lm{position:absolute;left:0;top:0;font-size:11.5px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap;display:none;transform:translate(-50%,-100%)}
+#pins.far .lm{display:block}
+.mk-dot{width:26px;height:26px;font-size:16px}
+.mk.sel .mk-dot{width:32px;height:32px;font-size:21px}
+.mk-card{bottom:19px}
+.mk-card b{font-size:12.5px}
+@media (max-height:520px) and (orientation:landscape){
+ .det{left:auto;top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 70px);right:max(8px,env(safe-area-inset-right));transform:translateY(10px);width:300px;max-height:calc(100% - 110px)}
+ .det.show{transform:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="stage">
+ <canvas id="gl"></canvas>
+ <canvas id="ov"></canvas>
+ <div id="pins"></div>
+ <div class="bar"><div class="title glass">🍊제주여행🍊<small>12.15~18</small></div><div class="tabs glass" id="tabs"></div></div>
+ <div class="dock"><div id="list"></div></div>
+ <div class="det glass" id="det"></div>
+ <div class="load" id="load">지도를 만드는 중</div>
+ <div class="mapmsg" id="mapmsg">이 브라우저에서는 3D 지도를 표시할 수 없어요.</div>
+</main>
+
+<script>
+(function(){
+"use strict";
+/* ===== 데이터: 실제 해안선(OpenStreetMap)·도로 경로(OSRM)를 정수로 압축 ===== */
+var COAST="1606,2926 1623,2852 1687,2822 1692,2753 1718,2753 1713,2736 1789,2680 1828,2596 1925,2546 2021,2458 2125,2417 2186,2433 2251,2400 2284,2412 2284,2371 2344,2361 2378,2293 2410,2289 2391,2259 2407,2263 2409,2225 2460,2211 2494,2125 2473,2170 2504,2203 2494,2173 2517,2145 2501,2139 2550,2114 2565,2075 2595,2068 2565,2077 2560,2105 2631,2096 2645,2050 2622,2036 2640,2024 2618,1992 2699,1952 2751,1961 2773,2002 2842,2009 2893,1953 2945,1968 2932,2024 2902,2045 2951,2204 3021,2268 3087,2274 3115,2323 3153,2316 3163,2364 3261,2404 3281,2404 3282,2358 3285,2396 3327,2399 3344,2374 3330,2361 3354,2348 3270,2318 3439,2375 3500,2348 3572,2369 3617,2355 3618,2371 3638,2327 3694,2305 3765,2323 3755,2341 3786,2310 3792,2343 3842,2326 3968,2410 4112,2454 4165,2428 4189,2441 4163,2423 4326,2335 4382,2390 4424,2372 4498,2410 4573,2411 4620,2373 4627,2318 4712,2259 4777,2259 4753,2273 4779,2276 4835,2218 4948,2223 4834,2222 4795,2265 4881,2289 4891,2269 4882,2297 4905,2302 4908,2258 4913,2326 4939,2305 4971,2331 5039,2306 5145,2327 5155,2370 5182,2367 5209,2413 5335,2393 5404,2416 5476,2376 5509,2414 5597,2374 5592,2410 5614,2435 5611,2394 5702,2357 5673,2327 5711,2361 5664,2409 5716,2449 5889,2436 5924,2374 5966,2362 6049,2396 6079,2394 6081,2373 6087,2399 6196,2427 6190,2479 6209,2499 6217,2473 6229,2533 6270,2516 6289,2544 6402,2570 6421,2659 6483,2682 6509,2670 6526,2696 6609,2684 6580,2740 6625,2739 6612,2712 6642,2698 6598,2664 6667,2706 6710,2710 6772,2678 6788,2707 6826,2688 6973,2705 7145,2764 7201,2759 7192,2783 7213,2762 7238,2790 7318,2787 7334,2818 7378,2793 7396,2810 7387,2782 7430,2780 7517,2846 7499,2874 7525,2843 7518,2893 7545,2870 7600,2913 7642,2914 7679,2978 7660,2984 7732,3017 7775,3070 7865,3059 7918,3027 7941,3047 8044,3021 8031,3037 8054,3058 8047,3028 8066,3023 8151,3074 8228,3057 8304,3071 8312,3098 8376,3121 8375,3146 8421,3160 8436,3195 8481,3210 8469,3278 8468,3256 8448,3255 8458,3275 8379,3258 8368,3291 8426,3296 8471,3355 8534,3390 8562,3383 8584,3409 8553,3397 8567,3431 8592,3412 8575,3430 8591,3469 8631,3481 8684,3545 8672,3612 8692,3616 8674,3640 8726,3658 8708,3719 8786,3768 8830,3840 9060,3914 9069,3978 9041,4011 9058,4027 9032,4013 9051,4025 9029,4034 9085,4071 9084,4122 9111,4133 9148,4254 9197,4273 9164,4286 9160,4341 9243,4343 9259,4295 9232,4272 9296,4233 9351,4267 9338,4281 9358,4300 9247,4350 9223,4395 9223,4488 9254,4535 9344,4608 9415,4553 9469,4568 9444,4604 9363,4641 9359,4785 9350,4719 9355,4749 9289,4735 9282,4690 9245,4689 9277,4758 9205,4694 9117,4738 9100,4790 9141,4794 9080,4783 9019,4818 9040,4880 9076,4873 9122,4905 9097,4957 9124,4955 9118,4976 9137,4962 9117,4992 9139,5028 9122,5079 9076,5105 8994,5101 8991,5136 9020,5150 9011,5183 9051,5192 9041,5213 9002,5199 8990,5238 8921,5282 8837,5267 8807,5297 8666,5291 8649,5255 8585,5250 8566,5269 8586,5300 8565,5274 8549,5281 8581,5305 8513,5298 8499,5333 8411,5335 8417,5378 8390,5370 8359,5408 8310,5404 8324,5433 8282,5432 8291,5509 8252,5545 8268,5590 8141,5618 8148,5604 8087,5579 8056,5590 8077,5565 8055,5585 8054,5566 8024,5579 7981,5553 7934,5598 7841,5620 7838,5648 7801,5633 7793,5650 7653,5656 7614,5623 7617,5584 7558,5578 7552,5600 7424,5579 7403,5602 7393,5575 7425,5565 7388,5547 7367,5588 7411,5612 7375,5605 7359,5578 7298,5625 7297,5602 7195,5576 7167,5536 7143,5557 6952,5525 6952,5502 6905,5515 6902,5488 6847,5497 6840,5481 6783,5525 6744,5486 6746,5451 6671,5428 6638,5436 6616,5484 6612,5453 6606,5479 6561,5484 6533,5525 6514,5491 6481,5490 6465,5509 6482,5499 6496,5529 6442,5555 6438,5519 6401,5508 6412,5485 6384,5492 6402,5484 6393,5458 6348,5453 6327,5422 6364,5397 6341,5399 6346,5360 6300,5376 6283,5368 6312,5361 6283,5355 6277,5404 6261,5362 6226,5395 6129,5381 6088,5350 5974,5377 5901,5326 5916,5321 5896,5318 5899,5333 5892,5291 5832,5251 5799,5246 5764,5279 5736,5252 5665,5268 5653,5242 5641,5269 5667,5276 5621,5274 5591,5226 5516,5203 5448,5222 5502,5218 5535,5242 5466,5244 5460,5279 5415,5295 5428,5229 5372,5231 5375,5213 5330,5199 5316,5213 5356,5235 5411,5332 5303,5211 5335,5187 5309,5167 5285,5171 5301,5230 5280,5181 5173,5193 5164,5152 5157,5172 5109,5157 5007,5175 5015,5189 4940,5210 4859,5173 4828,5108 4648,5087 4672,5051 4638,5068 4646,5098 4630,5031 4604,5055 4577,5035 4536,5044 4519,5018 4545,5007 4525,4977 4451,4987 4370,4958 4370,4928 4355,4953 4280,4937 4272,4959 4201,4924 4210,4908 4184,4891 4110,4901 4063,4868 4076,4851 4021,4859 4005,4833 3945,4841 3913,4894 3856,4891 3797,4840 3760,4855 3772,4841 3688,4784 3596,4797 3537,4777 3513,4728 3471,4740 3381,4670 3381,4689 3347,4666 3318,4698 3275,4698 3265,4671 3207,4651 3235,4681 3221,4708 3296,4720 3248,4736 3207,4721 3205,4676 3122,4687 3081,4660 3102,4601 3061,4523 2997,4472 2927,4465 2931,4439 2897,4430 2853,4451 2827,4426 2781,4437 2733,4348 2718,4381 2619,4350 2634,4309 2614,4293 2638,4271 2623,4254 2642,4250 2622,4225 2590,4245 2604,4232 2572,4216 2576,4173 2517,4169 2577,4171 2606,4231 2620,4201 2602,4196 2629,4164 2602,4169 2558,4126 2530,4158 2569,4112 2486,4039 2514,4043 2501,4009 2420,3992 2439,3986 2420,3989 2416,3953 2377,3942 2340,3893 2273,3920 2287,3897 2219,3909 2201,3857 2132,3808 2160,3783 2061,3725 2055,3690 2002,3651 2004,3669 1908,3632 1875,3585 1805,3586 1789,3564 1821,3571 1818,3540 1794,3517 1805,3491 1786,3491 1810,3485 1783,3473 1780,3495 1787,3458 1758,3441 1734,3457 1752,3442 1722,3432 1695,3456 1683,3431 1704,3419 1663,3422 1663,3379 1616,3341 1657,3315 1623,3294 1627,3245 1640,3223 1667,3233 1684,3168 1633,3075 1675,2990";
+var LEGS=[
+ {dur:190,dist:1080,enc:"4929,5065 4908,5046 4919,5028 4871,5003"},
+ {dur:453,dist:5832,enc:"4871,5003 4941,5036 5016,5045 5039,5041 5060,5003 5232,4997 5314,5018 5373,4953"},
+ {dur:2895,dist:43346,enc:"5373,4953 5358,4962 5379,4976 5562,5074 5792,4978 6017,4863 6097,4842 6167,4847 6219,4833 6275,4783 6380,4750 6444,4711 6598,4697 6610,4616 6630,4582 6620,4538 6634,4490 6745,4303 6743,4264 6761,4238 6862,3926 6838,3685 6909,3621 7036,3435 6950,3368 6771,3320 6679,3256 6442,3218 6335,3164 6294,3160 6152,3186 6055,3168 5984,3179 5968,3154 5989,3133 5986,3045 6005,2995 5956,2961 5937,2880"},
+ {dur:535,dist:7593,enc:"5937,2880 5946,2924 5931,2866 5883,2818 5855,2771 5851,2655 5770,2548 5609,2532 5563,2476 5548,2478"},
+ {dur:94,dist:943,enc:"5548,2478 5604,2458 5628,2434"},
+ {dur:65,dist:608,enc:"5628,2434 5614,2482"}
+];
+var LEGCOL=["#2563eb","#2563eb","#7c3aed","#f97316","#f97316","#f97316"];
+var STOPS=[
+  {k:"place",id:"airport",n:1,name:"제주국제공항",sub:"도착",time:"11:55",tk:"fix",lat:33.5071,lng:126.4916,addr:"제주 제주시 공항로 2",hs:"도착",col:"#2563eb",side:"r",q:"제주국제공항",leg:0},
+  {k:"place",id:"rent",n:2,name:"롯데렌터카 렌트카 수령",sub:"공항서로 163",time:"12:30",tk:"fix",lat:33.5003,lng:126.4871,addr:"제주 제주시 공항서로 163",hs:"12:30부터 이용 가능",approx:true,col:"#2563eb",side:"l",q:"롯데렌터카 제주 공항서로 163",leg:1},
+  {k:"place",id:"lunch",n:3,name:"보말전복손칼국수",sub:"점심 · 남광북3길 30",time:"12:50",tk:"fix",lat:33.4952,lng:126.5371,addr:"제주 제주시 남광북3길 30 1층",hs:"09:00–18:00",hours:["09:00","18:00"],approx:true,col:"#f97316",side:"r",q:"보말전복손칼국수 제주시 남광북3길 30",leg:2},
+  {k:"move",id:"mv1",name:"서귀포로 이동",time:"13:30",legFor:2},
+  {k:"place",id:"orange",n:4,name:"감귤체험 카페 · 귤한편",sub:"서귀포시 516로 387",time:"14:30",tk:"fix",lat:33.2880,lng:126.5937,addr:"제주 서귀포시 516로 387",hs:"10:00–18:00 · 월 휴무",hours:["10:00","18:00"],approx:true,note:"화요일이라 영업해요. 지도 위치는 도로 기준 추정이라 실제와 차이가 있을 수 있어요.",col:"#16a34a",side:"r",q:"귤한편 서귀포시 516로 387",leg:3},
+  {k:"place",id:"falls",n:5,name:"천지연폭포",sub:"입장료 어른 2,000원",time:"16:00",tk:"sug",lat:33.2469,lng:126.5545,addr:"제주 서귀포시 천지동 666-2",hs:"09:00–22:00 · 입장 21:20까지",hours:["09:00","22:00"],note:"폭포까지 산책로 왕복 30~40분 정도 걸려요.",col:"#16a34a",side:"l",q:"천지연폭포",leg:4},
+  {k:"place",id:"woo",n:6,name:"우언트",sub:"솔동산로22번길 11 2층",time:"17:00",tk:"sug",lat:33.2434,lng:126.5627,addr:"제주 서귀포시 솔동산로22번길 11 2층",hs:"11:00–23:00 · 브레이크 15–17시",hours:["11:00","23:00"],brk:["15:00","17:00"],note:"라스트오더는 14:00과 22:00이에요. 브레이크타임이 17:00에 끝나서 그 이후로 잡았어요.",col:"#7c3aed",side:"l",q:"우언트 서귀포시 솔동산로22번길 11",leg:5},
+  {k:"place",id:"dinner",n:7,name:"천짓골식당",sub:"돔베고기 · 저녁",time:"18:00",tk:"sug",lat:33.2482,lng:126.5614,addr:"제주 서귀포시 중앙로41번길 4",hs:"17:30–21:30 · 17:10부터 입장 · 일 휴무",hours:["17:10","21:30"],note:"저녁에만 열고 웨이팅이 있을 수 있어요. 식당 주차는 어려워 인근 공영주차장을 이용하세요.",col:"#f97316",side:"r",q:"천짓골식당 서귀포 중앙로41번길 4"},
+  {k:"stay",id:"stay",name:"숙소",sub:"미정"}
+];
+var DAYS=[{id:1,label:"1일차",date:"12/15 (화)",has:true},{id:2,label:"2일차",date:"12/16 (수)"},{id:3,label:"3일차",date:"12/17 (목)"},{id:4,label:"4일차",date:"12/18 (금)"}];
+var places=STOPS.filter(function(s){return s.k==="place"});
+var byId={};places.forEach(function(p){byId[p.id]=p});
+
+function $(s){return document.querySelector(s)}
+function tm(t){var a=t.split(":");return +a[0]*60+ +a[1]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function status(s){
+ if(s.unk)return{c:"unk",t:"영업시간 확인 필요"};
+ if(s.hours){var t=tm(s.time),ok=t>=tm(s.hours[0])&&t<=tm(s.hours[1]);
+  if(ok&&s.brk&&t>=tm(s.brk[0])&&t<tm(s.brk[1]))return{c:"bad",t:"브레이크타임과 겹침"};
+  return ok?{c:"ok",t:"방문 시간대 영업 중"}:{c:"bad",t:"방문 시간에 영업 안 함"}}
+ return null;
+}
+function naver(q){return"https://map.naver.com/p/search/"+encodeURIComponent(q)}
+function gmap(q){return"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
+function legText(i){var L=LEGS[i];return Math.max(1,Math.round(L.dur/60))+"분 · "+(L.dist/1000).toFixed(1)+"km"}
+
+/* ===== 상단 일정 ===== */
+$("#tabs").innerHTML=DAYS.map(function(d){return'<button class="tab '+(d.has?"on":"")+'" '+(d.has?"":"disabled")+'>'+d.label+'</button>'}).join("");
+function shortName(s){return s.name.replace(" 렌트카 수령","").replace("감귤체험 카페 · ","")}
+$("#list").innerHTML=STOPS.map(function(s,i,arr){
+ if(s.k==="move")return"";
+ if(s.k==="stay")return'<span class="stay">숙소 미정</span>';
+ var h='<button class="st place" data-id="'+s.id+'"><span class="badge">'+s.n+'</span><b>'+esc(shortName(s))+'</b></button>';
+ if(s.leg!==undefined&&arr[i+1]&&(arr[i+1].k==="place"||arr[i+1].k==="move"))h+='<span class="lg">'+legText(s.leg)+'</span>';
+ return h;
+}).join("");
+var detEl=$("#det");
+function showDet(s){
+ if(!s){detEl.classList.remove("show");return}
+ var st=status(s);
+ detEl.innerHTML='<button class="x" aria-label="닫기">×</button><h3><span class="badge">'+s.n+'</span>'+esc(s.name)+'</h3>'+
+  (s.id!=="airport"?'<div class="meta"><span class="chip">'+esc(s.hs)+'</span></div>':"")+
+  '<div class="ad">'+esc(s.addr)+'</div>'+
+  '<div class="links"><a href="'+naver(s.q)+'" target="_blank" rel="noopener">네이버 지도</a></div>';
+ detEl.querySelector(".x").addEventListener("click",function(){select(null)});
+ detEl.classList.add("show");
+}
+
+/* ===== 3D 지형 ===== */
+var glc=$("#gl"),ovc=$("#ov"),pinsEl=$("#pins"),stage=$("#stage");
+var gl=null;
+try{gl=glc.getContext("webgl2",{antialias:true})||glc.getContext("webgl",{antialias:true})||glc.getContext("experimental-webgl")}catch(e){}
+if(!gl){$("#load").style.display="none";$("#mapmsg").classList.add("show");bindList();return}
+
+var LON0=126.55,LAT0=33.38,KX=111.32*Math.cos(LAT0*Math.PI/180),KY=110.95,EX=4;
+function toXZ(lng,lat){return[(lng-LON0)*KX,-(lat-LAT0)*KY]}
+function dec(s){return s.split(" ").map(function(p){var a=p.split(",");return[126+ +a[0]/1e4,33+ +a[1]/1e4]})}
+
+var G_LNG0=126.12,G_LNG1=127.00,G_LAT0=33.12,G_LAT1=33.61,NX=294,NY=197;
+var SL=(G_LNG1-G_LNG0)/(NX-1),SA=(G_LAT1-G_LAT0)/(NY-1);
+var DXK=SL*KX,DZK=SA*KY,CELL=(DXK+DZK)/2;
+var N=NX*NY;
+var Y=new Float32Array(N),SD=new Float32Array(N),HM=new Float32Array(N);
+var mesh=null,walls=null;
+
+function build(){
+ var coast=dec(COAST).map(function(c){return toXZ(c[0],c[1])});
+ var M=coast.length,cx=new Float32Array(M),cz=new Float32Array(M);
+ for(var i=0;i<M;i++){cx[i]=coast[i][0];cz[i]=coast[i][1]}
+ var X=new Float32Array(N),Z=new Float32Array(N),ins=new Uint8Array(N);
+ var k,j,a,b;
+ for(j=0;j<NY;j++)for(i=0;i<NX;i++){
+  k=j*NX+i;
+  var p=toXZ(G_LNG0+i*SL,G_LAT1-j*SA);X[k]=p[0];Z[k]=p[1];
+  var x=p[0],z=p[1],c=false;
+  for(a=0,b=M-1;a<M;b=a++){
+   if(((cz[a]>z)!==(cz[b]>z))&&(x<(cx[b]-cx[a])*(z-cz[a])/(cz[b]-cz[a])+cx[a]))c=!c;
+  }
+  ins[k]=c?1:0;
+ }
+ /* 경계까지 거리(근사) */
+ var d=new Float32Array(N);
+ for(k=0;k<N;k++)d[k]=1e9;
+ for(j=0;j<NY;j++)for(i=0;i<NX;i++){
+  k=j*NX+i;var v=ins[k];
+  if((i>0&&ins[k-1]!==v)||(i<NX-1&&ins[k+1]!==v)||(j>0&&ins[k-NX]!==v)||(j<NY-1&&ins[k+NX]!==v))d[k]=0;
+ }
+ var R2=1.4142;
+ for(j=0;j<NY;j++)for(i=0;i<NX;i++){
+  k=j*NX+i;var m=d[k];
+  if(i>0&&d[k-1]+1<m)m=d[k-1]+1;
+  if(j>0){
+   if(d[k-NX]+1<m)m=d[k-NX]+1;
+   if(i>0&&d[k-NX-1]+R2<m)m=d[k-NX-1]+R2;
+   if(i<NX-1&&d[k-NX+1]+R2<m)m=d[k-NX+1]+R2;
+  }
+  d[k]=m;
+ }
+ for(j=NY-1;j>=0;j--)for(i=NX-1;i>=0;i--){
+  k=j*NX+i;var m2=d[k];
+  if(i<NX-1&&d[k+1]+1<m2)m2=d[k+1]+1;
+  if(j<NY-1){
+   if(d[k+NX]+1<m2)m2=d[k+NX]+1;
+   if(i<NX-1&&d[k+NX+1]+R2<m2)m2=d[k+NX+1]+R2;
+   if(i>0&&d[k+NX-1]+R2<m2)m2=d[k+NX-1]+R2;
+  }
+  d[k]=m2;
+ }
+ /* 해안 근처는 정확한 거리로 */
+ for(k=0;k<N;k++){
+  var s=d[k]*CELL;
+  if(d[k]<=4){
+   var best=1e9,px=X[k],pz=Z[k];
+   for(a=0,b=M-1;a<M;b=a++){
+    var ax=cx[b],az=cz[b],bx=cx[a],bz=cz[a],dx=bx-ax,dz=bz-az,l2=dx*dx+dz*dz,t=l2?((px-ax)*dx+(pz-az)*dz)/l2:0;
+    t=t<0?0:t>1?1:t;
+    var qx=ax+t*dx-px,qz=az+t*dz-pz,dd=qx*qx+qz*qz;
+    if(dd<best)best=dd;
+   }
+   s=Math.sqrt(best);
+  }
+  SD[k]=ins[k]?s:-s;
+ }
+ /* 높이 */
+ var pk=toXZ(126.5292,33.3617),H=1947,PW=1.6;
+ function hash(i,j){var n=Math.sin(i*127.1+j*311.7)*43758.5453;return n-Math.floor(n)}
+ function vn(x,z){var xi=Math.floor(x),zi=Math.floor(z),xf=x-xi,zf=z-zi,u=xf*xf*(3-2*xf),v=zf*zf*(3-2*zf);
+  var a1=hash(xi,zi),b1=hash(xi+1,zi),c1=hash(xi,zi+1),d1=hash(xi+1,zi+1);
+  return(a1+(b1-a1)*u)*(1-v)+(c1+(d1-c1)*u)*v}
+ function sm(a,b,x){var t=(x-a)/(b-a);t=t<0?0:t>1?1:t;return t*t*(3-2*t)}
+ /* 오름(작은 화산체) */
+ var seed=20261215;
+ function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+ var bumps=[],tries=0;
+ while(bumps.length<120&&tries<4000){
+  tries++;
+  var bi=Math.floor(rnd()*NX),bj=Math.floor(rnd()*NY),bk=bj*NX+bi;
+  if(!ins[bk]||SD[bk]<2.2)continue;
+  var dpk=Math.hypot(X[bk]-pk[0],Z[bk]-pk[1]);
+  if(dpk<4)continue;
+  bumps.push([X[bk],Z[bk],45+rnd()*110,0.35+rnd()*0.55]);
+ }
+ for(k=0;k<N;k++){
+  var h=0;
+  if(ins[k]){
+   var dc=Math.max(SD[k],0.001),dp=Math.hypot(X[k]-pk[0],Z[k]-pk[1]);
+   var r=dp/(dp+dc);
+   h=H*Math.pow(1-r,PW);
+   var nz=sm(0.5,3,dc);
+   h+=nz*(36*(vn(X[k]/1.3,Z[k]/1.3)-.5)+13*(vn(X[k]/.5+9,Z[k]/.5+4)-.5));
+   for(var q=0;q<bumps.length;q++){
+    var bx=X[k]-bumps[q][0],bz=Z[k]-bumps[q][1],rr=bumps[q][3];
+    if(Math.abs(bx)>rr*3||Math.abs(bz)>rr*3)continue;
+    h+=bumps[q][2]*Math.exp(-(bx*bx+bz*bz)/(rr*rr)*1.5)*sm(1.5,3.5,dc);
+   }
+   h-=110*Math.exp(-(dp*dp)/(0.4*0.4));
+   if(h<0.4)h=0.4;
+  }else h=0;
+  HM[k]=h;
+  Y[k]=h/1000*EX;
+ }
+ /* 정점 */
+ var VS=8,vbuf=new Float32Array(N*VS);
+ for(j=0;j<NY;j++)for(i=0;i<NX;i++){
+  k=j*NX+i;
+  var yl=Y[j*NX+(i>0?i-1:i)],yr=Y[j*NX+(i<NX-1?i+1:i)],yu=Y[(j>0?j-1:j)*NX+i],yd=Y[(j<NY-1?j+1:j)*NX+i];
+  var gx=-(yr-yl)/(((i>0&&i<NX-1)?2:1)*DXK),gz=-(yd-yu)/(((j>0&&j<NY-1)?2:1)*DZK);
+  var nl=Math.hypot(gx,1,gz);
+  var o=k*VS;
+  vbuf[o]=X[k];vbuf[o+1]=Y[k];vbuf[o+2]=Z[k];vbuf[o+3]=gx/nl;vbuf[o+4]=1/nl;vbuf[o+5]=gz/nl;vbuf[o+6]=SD[k];vbuf[o+7]=HM[k];
+ }
+ var ibuf=new Uint16Array((NX-1)*(NY-1)*6),n=0;
+ for(j=0;j<NY-1;j++)for(i=0;i<NX-1;i++){
+  var q0=j*NX+i,q1=q0+1,q2=q0+NX,q3=q2+1;
+  ibuf[n++]=q0;ibuf[n++]=q2;ibuf[n++]=q1;ibuf[n++]=q1;ibuf[n++]=q2;ibuf[n++]=q3;
+ }
+ /* 옆면(디오라마) */
+ var W=[],DEPTH=-0.3;
+ function wall(k0,k1,nx0,nz0){
+  var A=[X[k0],0,Z[k0]],B=[X[k1],0,Z[k1]];
+  function v(p,y){W.push(p[0],y,p[2],nx0,0,nz0,-6,-999)}
+  v(A,0);v(A,DEPTH);v(B,0);v(B,0);v(A,DEPTH);v(B,DEPTH);
+ }
+ for(i=0;i<NX-1;i++){wall(i,i+1,0,-1);wall((NY-1)*NX+i+1,(NY-1)*NX+i,0,1)}
+ for(j=0;j<NY-1;j++){wall((j+1)*NX,j*NX,-1,0);wall(j*NX+NX-1,(j+1)*NX+NX-1,1,0)}
+ return{vbuf:vbuf,ibuf:ibuf,wbuf:new Float32Array(W),pk:pk};
+}
+
+/* ===== WebGL ===== */
+var VSH="attribute vec3 aP;attribute vec3 aN;attribute float aS;attribute float aH;uniform mat4 uVP;varying vec3 vW;varying vec3 vN;varying float vS;varying float vH;void main(){vW=aP;vN=aN;vS=aS;vH=aH;gl_Position=uVP*vec4(aP,1.0);}";
+var FSH="precision mediump float;varying vec3 vW;varying vec3 vN;varying float vS;varying float vH;uniform vec3 uL;"+
+"void main(){vec3 col;"+
+"if(vS<0.0){float d=clamp(-vS/2.6,0.0,1.0);col=mix(vec3(0.33,0.78,0.80),vec3(0.04,0.25,0.44),pow(d,0.55));"+
+" float w=sin(vW.x*5.0+vW.z*3.0)*sin(vW.x*2.3-vW.z*4.1);col*=1.0+0.035*w;"+
+" col=mix(col,vec3(0.95,0.99,1.0),smoothstep(0.17,0.0,-vS)*0.6);"+
+" col*=clamp(1.0+vW.y*2.2,0.4,1.0);"+
+"}else{vec3 n=normalize(vN);float h=vH;float dif=max(dot(n,normalize(uL)),0.0);"+
+" vec3 c=vec3(0.52,0.74,0.36);"+
+" c=mix(c,vec3(0.36,0.62,0.31),smoothstep(180.0,520.0,h));"+
+" c=mix(c,vec3(0.27,0.46,0.27),smoothstep(650.0,1150.0,h));"+
+" c=mix(c,vec3(0.60,0.54,0.42),smoothstep(1250.0,1650.0,h));"+
+" c=mix(c,vec3(0.92,0.90,0.86),smoothstep(1780.0,1930.0,h));"+
+" c=mix(vec3(0.93,0.87,0.66),c,smoothstep(0.03,0.3,vS));"+
+" float steep=1.0-n.y;c=mix(c,vec3(0.43,0.38,0.31),smoothstep(0.10,0.34,steep)*0.7);"+
+" float hemi=0.5+0.5*n.y;col=c*(0.40+0.80*dif)*(0.78+0.22*hemi);"+
+"}gl_FragColor=vec4(col,1.0);}";
+function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
+var prog,loc={};
+function initGL(data){
+ prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VSH));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FSH));gl.linkProgram(prog);
+ if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));
+ loc.aP=gl.getAttribLocation(prog,"aP");loc.aN=gl.getAttribLocation(prog,"aN");loc.aS=gl.getAttribLocation(prog,"aS");loc.aH=gl.getAttribLocation(prog,"aH");
+ loc.uVP=gl.getUniformLocation(prog,"uVP");loc.uL=gl.getUniformLocation(prog,"uL");
+ mesh={vb:gl.createBuffer(),ib:gl.createBuffer(),n:data.ibuf.length};
+ gl.bindBuffer(gl.ARRAY_BUFFER,mesh.vb);gl.bufferData(gl.ARRAY_BUFFER,data.vbuf,gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,data.ibuf,gl.STATIC_DRAW);
+ walls={vb:gl.createBuffer(),n:data.wbuf.length/8};
+ gl.bindBuffer(gl.ARRAY_BUFFER,walls.vb);gl.bufferData(gl.ARRAY_BUFFER,data.wbuf,gl.STATIC_DRAW);
+}
+function bindAttr(){
+ var S=32;
+ gl.enableVertexAttribArray(loc.aP);gl.vertexAttribPointer(loc.aP,3,gl.FLOAT,false,S,0);
+ gl.enableVertexAttribArray(loc.aN);gl.vertexAttribPointer(loc.aN,3,gl.FLOAT,false,S,12);
+ gl.enableVertexAttribArray(loc.aS);gl.vertexAttribPointer(loc.aS,1,gl.FLOAT,false,S,24);
+ gl.enableVertexAttribArray(loc.aH);gl.vertexAttribPointer(loc.aH,1,gl.FLOAT,false,S,28);
+}
+
+/* ===== 행렬/카메라 ===== */
+function persp(f,a,n,fa){var t=1/Math.tan(f/2),nf=1/(n-fa);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(fa+n)*nf,-1,0,0,2*fa*n*nf,0])}
+function look(e,c,u){
+ var zx=e[0]-c[0],zy=e[1]-c[1],zz=e[2]-c[2],l=Math.hypot(zx,zy,zz);zx/=l;zy/=l;zz/=l;
+ var xx=u[1]*zz-u[2]*zy,xy=u[2]*zx-u[0]*zz,xz=u[0]*zy-u[1]*zx;l=Math.hypot(xx,xy,xz);xx/=l;xy/=l;xz/=l;
+ var yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;
+ return new Float32Array([xx,yx,zx,0,xy,yy,zy,0,xz,yz,zz,0,-(xx*e[0]+xy*e[1]+xz*e[2]),-(yx*e[0]+yy*e[1]+yz*e[2]),-(zx*e[0]+zy*e[1]+zz*e[2]),1]);
+}
+function mul(a,b){var o=new Float32Array(16);for(var i=0;i<4;i++)for(var j=0;j<4;j++){var s=0;for(var k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
+
+function terrainY(x,z){
+ var lng=x/KX+LON0,lat=LAT0-z/KY,fi=(lng-G_LNG0)/SL,fj=(G_LAT1-lat)/SA;
+ if(fi<0||fj<0||fi>NX-1||fj>NY-1)return 0;
+ var i=Math.min(Math.floor(fi),NX-2),j=Math.min(Math.floor(fj),NY-2),u=fi-i,v=fj-j,k=j*NX+i;
+ return(Y[k]*(1-u)+Y[k+1]*u)*(1-v)+(Y[k+NX]*(1-u)+Y[k+NX+1]*u)*v;
+}
+var cam={tx:0,ty:0,tz:0,yaw:0.12,pitch:0.9,dist:110,oy:0};
+var MQ=window.matchMedia?window.matchMedia("(max-width:820px)"):{matches:false};
+var W=1,Hh=1,DPR=1,VP=null,eye=[0,0,0],dirty=true,tw=null;
+function camMatrix(){
+ var cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+ eye=[cam.tx+cam.dist*cp*Math.sin(cam.yaw),cam.ty+cam.dist*sp,cam.tz+cam.dist*cp*Math.cos(cam.yaw)];
+ var near=Math.max(0.02,cam.dist*0.015),far=cam.dist*3+250;
+ var P=persp(0.62,W/Hh,near,far);if(cam.oy)P=mul(new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,cam.oy,0,1]),P);var V=look(eye,[cam.tx,cam.ty,cam.tz],[0,1,0]);
+ VP=mul(P,V);
+}
+function project(x,y,z){
+ var m=VP,cw=m[3]*x+m[7]*y+m[11]*z+m[15];
+ if(cw<=0.0001)return null;
+ var cx=(m[0]*x+m[4]*y+m[8]*z+m[12])/cw,cy=(m[1]*x+m[5]*y+m[9]*z+m[13])/cw;
+ return[(cx*0.5+0.5)*W,(1-(cy*0.5+0.5))*Hh,cw];
+}
+function hidden(x,y,z){
+ var ex=eye[0],ey=eye[1],ez=eye[2],S=28;
+ for(var t=1;t<S;t++){
+  var s=t/S,px=ex+(x-ex)*s,py=ey+(y-ey)*s,pz=ez+(z-ez)*s;
+  if(terrainY(px,pz)>py+0.012)return true;
+ }
+ return false;
+}
+
+/* ===== 핀·경로 ===== */
+var pinEls={},pills=[],lms=[];
+places.forEach(function(p){
+ var xz=toXZ(p.lng,p.lat);p.x=xz[0];p.z=xz[1];
+});
+function makePins(){
+ places.forEach(function(p){
+  var el=document.createElement("div");
+  el.className="mk "+p.side;
+  var st=status(p);
+  el.innerHTML='<div class="mk-shadow"></div><div class="mk-stem"></div><div class="mk-card"><b>'+esc(shortName(p))+'</b></div><div class="mk-dot">'+p.n+'</div>';
+  el.addEventListener("click",function(e){e.stopPropagation();select(p.id,{fly:true})});
+  pinsEl.appendChild(el);pinEls[p.id]=el;
+ });
+ [["한라산 ▲ 1,947m",126.5292,33.3617],["성산일출봉",126.9425,33.4580]].forEach(function(l){
+  var el=document.createElement("div");el.className="lm";el.textContent=l[0];pinsEl.appendChild(el);
+  var xz=toXZ(l[1],l[2]);lms.push({el:el,x:xz[0],z:xz[1],h:l[0].indexOf("한라")===0?1947:0});
+ });
+}
+var legPts=[];
+function makeRoute(){
+ legPts=LEGS.map(function(L){
+  var raw=dec(L.enc).map(function(c){return toXZ(c[0],c[1])}),out=[];
+  for(var i=0;i<raw.length-1;i++){
+   var a=raw[i],b=raw[i+1],d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/0.25));
+   for(var s=0;s<n;s++)out.push([a[0]+(b[0]-a[0])*s/n,a[1]+(b[1]-a[1])*s/n]);
+  }
+  out.push(raw[raw.length-1]);
+  return out.map(function(p){return[p[0],terrainY(p[0],p[1])+0.02,p[1]]});
+ });
+}
+var octx=ovc.getContext("2d");
+function drawRoute(){
+ octx.setTransform(DPR,0,0,DPR,0,0);octx.clearRect(0,0,W,Hh);
+ octx.lineJoin="round";octx.lineCap="round";
+ var pass,li,i;
+ var screens=legPts.map(function(pts){
+  return pts.map(function(p){
+   var s=project(p[0],p[1],p[2]);
+   if(!s)return null;
+   if(hidden(p[0],p[1],p[2]))return null;
+   return s;
+  });
+ });
+ for(pass=0;pass<2;pass++){
+  octx.lineWidth=pass===0?9:3.5;
+  octx.shadowColor="rgba(255,255,255,.95)";
+  octx.shadowBlur=(pass===0?18:8)*DPR;
+  for(li=0;li<screens.length;li++){
+   octx.strokeStyle=pass===0?"rgba(255,255,255,.28)":"rgba(255,255,255,.98)";
+   octx.beginPath();var pen=false;
+   for(i=0;i<screens[li].length;i++){
+    var s=screens[li][i];
+    if(!s){pen=false;continue}
+    if(!pen){octx.moveTo(s[0],s[1]);pen=true}else octx.lineTo(s[0],s[1]);
+   }
+   octx.stroke();
+  }
+ }
+ octx.shadowBlur=0;
+}
+
+/* ===== 렌더 ===== */
+function resize(){
+ DPR=Math.min(window.devicePixelRatio||1,2);
+ W=stage.clientWidth||1;Hh=stage.clientHeight||1;
+ glc.width=Math.round(W*DPR);glc.height=Math.round(Hh*DPR);
+ ovc.width=Math.round(W*DPR);ovc.height=Math.round(Hh*DPR);
+ dirty=true;
+}
+var selId=null;
+function render(){
+ camMatrix();
+ gl.viewport(0,0,glc.width,glc.height);
+ gl.clearColor(0.04,0.14,0.24,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.enable(gl.DEPTH_TEST);
+ gl.useProgram(prog);
+ gl.uniformMatrix4fv(loc.uVP,false,VP);
+ gl.uniform3f(loc.uL,-0.55,0.75,-0.4);
+ gl.bindBuffer(gl.ARRAY_BUFFER,mesh.vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.ib);bindAttr();
+ gl.drawElements(gl.TRIANGLES,mesh.n,gl.UNSIGNED_SHORT,0);
+ gl.bindBuffer(gl.ARRAY_BUFFER,walls.vb);bindAttr();
+ gl.drawArrays(gl.TRIANGLES,0,walls.n);
+ drawRoute();
+ var far=cam.dist>=14;
+ pinsEl.className=far?"far":"";
+ places.forEach(function(p){
+  var el=pinEls[p.id],y=terrainY(p.x,p.z)+0.02,s=project(p.x,y,p.z);
+  if(!s||s[0]<-300||s[0]>W+300||s[1]<-300||s[1]>Hh+300){el.style.display="none";return}
+  el.style.display="";
+  el.style.transform="translate("+s[0].toFixed(1)+"px,"+s[1].toFixed(1)+"px)";
+  el.style.zIndex=String(Math.max(1,Math.round(30000-s[2]*100)));
+  el.classList.toggle("dim",hidden(p.x,y,p.z));
+  el.classList.toggle("sel",p.id===selId);
+ });
+ pills.forEach(function(p){
+  var y=terrainY(p.x,p.z),s=project(p.x,y+0.15,p.z);
+  if(!s){p.el.style.display="none";return}
+  p.el.style.display="";p.el.style.transform="translate("+(s[0]-p.el.offsetWidth/2).toFixed(1)+"px,"+(s[1]-52).toFixed(1)+"px)";
+ });
+ lms.forEach(function(l){
+  var s=project(l.x,terrainY(l.x,l.z)+0.1,l.z);
+  if(!s){l.el.style.display="none";return}
+  l.el.style.display="";l.el.style.transform="translate("+s[0].toFixed(1)+"px,"+s[1].toFixed(1)+"px) translate(-50%,-100%)";
+ });
+ 
+}
+function frame(now){
+ if(tw){
+  var t=Math.min(1,(now-tw.t0)/tw.ms),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  ["tx","tz","dist","pitch"].forEach(function(k){cam[k]=tw.f[k]+(tw.to[k]-tw.f[k])*e});
+  var dy=tw.to.yaw-tw.f.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));cam.yaw=tw.f.yaw+dy*e;
+  cam.ty=terrainY(cam.tx,cam.tz);
+  if(t>=1)tw=null;dirty=true;
+ }
+ var oyT=(MQ.matches&&selId)?0.22:0;if(Math.abs(cam.oy-oyT)>0.002){cam.oy+=(oyT-cam.oy)*0.18;dirty=true}else if(cam.oy!==oyT){cam.oy=oyT;dirty=true}
+ if(dirty){dirty=false;render()}
+ requestAnimationFrame(frame);
+}
+function fly(to,ms){
+ var k={tx:cam.tx,tz:cam.tz,dist:cam.dist,pitch:cam.pitch,yaw:cam.yaw};
+ tw={f:k,to:to,t0:performance.now(),ms:ms||1000};dirty=true;
+}
+
+/* ===== 선택·뷰 ===== */
+function bindList(){
+ document.querySelectorAll(".st.place").forEach(function(r){r.addEventListener("click",function(){select(r.dataset.id,{fly:true})})});
+}
+function select(id,o){
+ o=o||{};selId=id;if(id)touched=true;
+ document.querySelectorAll(".st.place").forEach(function(r){r.classList.toggle("on",r.dataset.id===id)});
+ var el=id&&document.querySelector('.st.place[data-id="'+id+'"]');
+ if(el&&el.scrollIntoView)el.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+ showDet(id?byId[id]:null);
+ if(id&&o.fly&&gl){var p=byId[id];fly({tx:p.x,tz:p.z,dist:MQ.matches?3.6:2.6,pitch:0.98,yaw:0.1},1000)}
+ dirty=true;
+}
+function fitAll(){
+ var asp=W/Hh;
+ cam.dist=Math.min(320,Math.max(70,137/asp));cam.pitch=0.92;cam.yaw=0.12;cam.tx=0;cam.tz=0;cam.ty=terrainY(0,0);dirty=true;
+}
+/* ===== 조작 ===== */
+var ptrs={},touched=false;
+function clampT(){cam.tx=Math.max(-50,Math.min(50,cam.tx));cam.tz=Math.max(-30,Math.min(30,cam.tz));cam.ty=terrainY(cam.tx,cam.tz)}
+function pan(dx,dy){
+ var k=cam.dist*0.0014,sy=Math.sin(cam.yaw),cy=Math.cos(cam.yaw);
+ cam.tx+=-(cy*dx)*k+(-sy*dy)*k*1.4;cam.tz+=(sy*dx)*k+(-cy*dy)*k*1.4;
+ clampT();
+}
+function zoom(f){cam.dist=Math.max(1.2,Math.min(300,cam.dist*f))}
+glc.addEventListener("contextmenu",function(e){e.preventDefault()});
+stage.addEventListener("pointerdown",function(e){
+ if(e.target.closest&&e.target.closest(".mk,.pill,.tools,.compass,.bar,.dock,.det"))return;
+ try{stage.setPointerCapture(e.pointerId)}catch(_){}
+ ptrs[e.pointerId]={x:e.clientX,y:e.clientY,b:e.button};tw=null;touched=true;
+});
+stage.addEventListener("pointermove",function(e){
+ var p=ptrs[e.pointerId];if(!p)return;
+ var ids=Object.keys(ptrs);
+ if(ids.length===1){
+  var dx=e.clientX-p.x,dy=e.clientY-p.y;
+  if(p.b===2||e.shiftKey||e.ctrlKey||e.metaKey)pan(dx,dy);
+  else{cam.yaw-=dx*0.006;cam.pitch=Math.max(0.2,Math.min(1.45,cam.pitch+dy*0.005))}
+ }else if(ids.length===2){
+  var o=ptrs[ids[0]===String(e.pointerId)?ids[1]:ids[0]];
+  var pd=Math.hypot(p.x-o.x,p.y-o.y),pmx=(p.x+o.x)/2,pmy=(p.y+o.y)/2;
+  var nd=Math.hypot(e.clientX-o.x,e.clientY-o.y),nmx=(e.clientX+o.x)/2,nmy=(e.clientY+o.y)/2;
+  if(pd>0&&nd>0)zoom(pd/nd);
+  pan(nmx-pmx,nmy-pmy);
+ }
+ p.x=e.clientX;p.y=e.clientY;dirty=true;
+});
+function up(e){delete ptrs[e.pointerId]}
+stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+stage.addEventListener("wheel",function(e){e.preventDefault();zoom(Math.exp(e.deltaY*0.0014));tw=null;dirty=true},{passive:false});
+window.addEventListener("resize",function(){resize();if(!touched)fitAll();});
+
+/* ===== 시작 ===== */
+bindList();
+setTimeout(function(){
+ try{
+  var data=build();
+  initGL(data);
+  makePins();makeRoute();
+  resize();
+  $("#load").style.display="none";
+  fitAll();
+  dirty=true;
+  requestAnimationFrame(frame);
+  window.__ready=true;
+ }catch(err){
+  $("#load").style.display="none";$("#mapmsg").classList.add("show");
+  window.__err=String(err&&err.stack||err);
+ }
+},30);
+})();
+</script>
+</body>
+</html>
