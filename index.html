@@ -171,7 +171,7 @@ function showDet(s){
 /* ===== 3D 지형 ===== */
 var glc=$("#gl"),ovc=$("#ov"),pinsEl=$("#pins"),stage=$("#stage");
 var gl=null;
-try{gl=glc.getContext("webgl2",{antialias:true})||glc.getContext("webgl",{antialias:true})||glc.getContext("experimental-webgl")}catch(e){}
+try{gl=glc.getContext("webgl2",{antialias:true,preserveDrawingBuffer:true})||glc.getContext("webgl",{antialias:true,preserveDrawingBuffer:true})||glc.getContext("experimental-webgl")}catch(e){}
 if(!gl){$("#load").style.display="none";$("#mapmsg").classList.add("show");bindList();return}
 
 var LON0=126.55,LAT0=33.38,KX=111.32*Math.cos(LAT0*Math.PI/180),KY=110.95,EX=4;
@@ -501,6 +501,17 @@ function render(){
  });
  
 }
+var bandDirty=true,lastBand=0,px4=new Uint8Array(4);
+function sampleBand(){
+ var fr=[0.03,0.2,0.4,0.6,0.8,0.97],cols=[];
+ try{
+  for(var i=0;i<fr.length;i++){
+   gl.readPixels(Math.min(glc.width-1,Math.round(fr[i]*glc.width)),2,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px4);
+   cols.push("rgb("+px4[0]+","+px4[1]+","+px4[2]+")");
+  }
+  document.documentElement.style.background="linear-gradient(90deg,"+cols.join(",")+")";
+ }catch(e){}
+}
 function frame(now){
  fitStage();
  if(stage.clientWidth!==W||stage.clientHeight!==Hh)resize();
@@ -512,7 +523,8 @@ function frame(now){
   if(t>=1)tw=null;dirty=true;
  }
  var oyT=(MQ.matches&&selId)?0.22:0;if(Math.abs(cam.oy-oyT)>0.002){cam.oy+=(oyT-cam.oy)*0.18;dirty=true}else if(cam.oy!==oyT){cam.oy=oyT;dirty=true}
- if(dirty){dirty=false;render()}
+ if(dirty){dirty=false;render();bandDirty=true}
+ if(bandDirty&&now-lastBand>120){bandDirty=false;lastBand=now;sampleBand()}
  requestAnimationFrame(frame);
 }
 function fly(to,ms){
