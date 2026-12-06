@@ -129,8 +129,25 @@ var STOPS=[
   {k:"place",id:"dinner",n:7,name:"천짓골식당",sub:"돔베고기 · 저녁",time:"18:00",tk:"sug",lat:33.2482,lng:126.5614,addr:"제주 서귀포시 중앙로41번길 4",hs:"17:30–21:30 · 17:10부터 입장 · 일 휴무",hours:["17:10","21:30"],note:"저녁에만 열고 웨이팅이 있을 수 있어요. 식당 주차는 어려워 인근 공영주차장을 이용하세요.",col:"#f97316",side:"r",q:"천짓골식당 서귀포 중앙로41번길 4"},
   {k:"stay",id:"stay",name:"숙소",sub:"미정"}
 ];
-var DAYS=[{id:1,label:"1일차",date:"12/15 (화)",has:true},{id:2,label:"2일차",date:"12/16 (수)"},{id:3,label:"3일차",date:"12/17 (목)"},{id:4,label:"4일차",date:"12/18 (금)"}];
-var places=STOPS.filter(function(s){return s.k==="place"});
+var LEGS2=[
+ {dur:125,dist:1342,enc:"5651,2430 5651,2451 5625,2444 5619,2446 5615,2494 5627,2497 5628,2491 5620,2489"},
+ {dur:1597,dist:22746,enc:"5620,2489 5616,2489 5611,2523 5613,2527 5610,2532 5527,2520 5454,2551 5437,2555 5403,2549 5358,2507 5323,2482 5242,2470 5124,2483 5067,2500 4997,2502 4921,2500 4893,2506 4807,2504 4788,2508 4769,2522 4750,2527 4650,2531 4594,2543 4533,2529 4502,2530 4440,2525 4252,2590 4206,2589 4151,2581 4063,2580 4028,2594 4006,2622 3929,2642 3881,2646 3814,2641 3757,2644 3727,2652 3716,2650 3704,2675 3690,2687 3675,2693 3659,2709 3648,2729 3633,2740 3613,2764 3611,2775 3619,2800 3630,2814 3638,2832 3655,2854 3671,2884 3676,2900 3684,2899 3693,2903 3699,2903"},
+ {dur:748,dist:8759,enc:"3699,2903 3693,2903 3684,2899 3676,2900 3671,2884 3655,2854 3638,2832 3630,2814 3617,2797 3611,2780 3612,2768 3609,2767 3587,2781 3569,2808 3701,2789 3749,2774 3905,2699 3925,2692 4060,2676 4141,2659 4140,2684 4148,2699 4141,2711"},
+ {dur:1038,dist:14019,enc:"4141,2711 4148,2696 4140,2684 4140,2653 4128,2642 4124,2631 4125,2617 4111,2610 4064,2603 4040,2589 4026,2595 4007,2621 3929,2642 3881,2646 3809,2642 3757,2644 3725,2652 3712,2648 3692,2626 3680,2620 3628,2611 3601,2601 3558,2599 3520,2577 3422,2548 3366,2525 3291,2505 3274,2504 3247,2509 3201,2503 3152,2507 2916,2505 2872,2503 2872,2519 2863,2529 2870,2538"},
+ {dur:479,dist:5681,enc:"2870,2538 2863,2529 2872,2519 2872,2503 2832,2499 2768,2476 2728,2441 2697,2390 2654,2336 2631,2318 2598,2281 2552,2239 2536,2211 2517,2204 2507,2186 2502,2183 2501,2178"}
+];
+var STOPS2=[
+  {k:"place",id:"d2a",n:1,name:"솔동산고기국수",lat:33.24298,lng:126.56519,addr:"제주 서귀포시 부두로 23 1층",hs:"09:00–17:00 · 화 휴무",col:"#f97316",side:"r",q:"솔동산고기국수 서귀포 부두로 23",approx:false},
+  {k:"place",id:"d2b",n:2,name:"제로정류장",lat:33.24908,lng:126.56198,addr:"제주 서귀포시 중앙로 50 1층",hs:"09:00–22:30",col:"#f97316",side:"l",q:"제로정류장 서귀포 중앙로 50",approx:false},
+  {k:"place",id:"d2c",n:3,name:"카멜리아힐",lat:33.29083,lng:126.36992,addr:"제주 서귀포시 안덕면 병악로 166",hs:"08:30–18:00 · 입장마감 17:00",col:"#f97316",side:"r",q:"카멜리아힐 제주 안덕면 병악로 166",approx:false},
+  {k:"place",id:"d2d",n:4,name:"욜다",lat:33.27,lng:126.4125,addr:"제주 서귀포시 색달중앙로 192 1층",hs:"11:30–22:00 · 브레이크 15:30–17:00 · 라스트오더 21:00",col:"#f97316",side:"l",q:"욜다 서귀포시 색달중앙로 192",approx:true},
+  {k:"place",id:"d2e",n:5,name:"바이나흐튼 크리스마스박물관",lat:33.25355,lng:126.2875,addr:"제주 서귀포시 안덕면 평화로 654",hs:"10:30–20:00",col:"#f97316",side:"r",q:"바이나흐튼 크리스마스박물관 안덕면 평화로 654",approx:false},
+  {k:"place",id:"d2f",n:6,name:"만선식당",lat:33.21785,lng:126.24993,addr:"제주 서귀포시 대정읍 하모항구로 44",hs:"10:00–21:00 · 라스트오더 20:00 · 화 휴무",col:"#f97316",side:"l",q:"만선식당 대정읍 하모항구로 44",approx:false}
+];
+var DAYS=[{id:1,label:"1일차",date:"12/15 (화)",has:true},{id:2,label:"2일차",date:"12/16 (수)",has:true},{id:3,label:"3일차",date:"12/17 (목)"},{id:4,label:"4일차",date:"12/18 (금)"}];
+var cur=1;
+STOPS.forEach(function(s){s.day=1});STOPS2.forEach(function(s){s.day=2});
+var places=STOPS.concat(STOPS2).filter(function(s){return s.k==="place"});
 var byId={};places.forEach(function(p){byId[p.id]=p});
 
 function $(s){return document.querySelector(s)}
@@ -148,15 +165,21 @@ function gmap(q){return"https://www.google.com/maps/search/?api=1&query="+encode
 function legText(i){var L=LEGS[i];return Math.max(1,Math.round(L.dur/60))+"분 · "+(L.dist/1000).toFixed(1)+"km"}
 
 /* ===== 상단 일정 ===== */
-$("#tabs").innerHTML=DAYS.map(function(d){return'<button class="tab '+(d.has?"on":"")+'" '+(d.has?"":"disabled")+'>'+d.label+'</button>'}).join("");
-function shortName(s){return s.name.replace(" 렌트카 수령","").replace("감귤체험 카페 · ","")}
-$("#list").innerHTML=STOPS.map(function(s,i,arr){
+function renderTabs(){$("#tabs").innerHTML=DAYS.map(function(d){return'<button class="tab '+(d.id===cur?"on":"")+'" data-day="'+d.id+'" '+(d.has?"":"disabled")+'>'+d.label+'</button>'}).join("")}
+renderTabs();
+$("#tabs").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".tab");if(!b||b.disabled)return;var d=+b.dataset.day;if(d!==cur)setDay(d)});
+function shortName(s){return s.name.replace(" 렌트카 수령","").replace("감귤체험 카페 · ","").replace(" 크리스마스박물관","")}
+function renderList(){
+$("#list").innerHTML=(cur===1?STOPS:STOPS2).map(function(s,i,arr){
  if(s.k==="move")return"";
  if(s.k==="stay")return'<span class="stay">숙소 미정</span>';
  var h='<button class="st place" data-id="'+s.id+'"><span class="badge">'+s.n+'</span><b>'+esc(shortName(s))+'</b></button>';
  if(s.leg!==undefined&&arr[i+1]&&(arr[i+1].k==="place"||arr[i+1].k==="move"))h+='<span class="lg">'+legText(s.leg)+'</span>';
  return h;
 }).join("");
+$("#list").scrollLeft=0;
+}
+renderList();
 var detEl=$("#det");
 function showDet(s){
  if(!s){detEl.classList.remove("show");return}
@@ -408,9 +431,9 @@ function makePins(){
   var xz=toXZ(l[1],l[2]);lms.push({el:el,x:xz[0],z:xz[1],h:l[0].indexOf("한라")===0?1947:0});
  });
 }
-var legPts=[];
-function makeRoute(){
- legPts=LEGS.map(function(L){
+var legPts=[],legPtsD={};
+function buildLegs(LG){
+ return LG.map(function(L){
   var raw=dec(L.enc).map(function(c){return toXZ(c[0],c[1])}),out=[];
   for(var i=0;i<raw.length-1;i++){
    var a=raw[i],b=raw[i+1],d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/0.25));
@@ -420,6 +443,7 @@ function makeRoute(){
   return out.map(function(p){return[p[0],terrainY(p[0],p[1])+0.02,p[1]]});
  });
 }
+function makeRoute(){legPtsD[1]=buildLegs(LEGS);legPtsD[2]=buildLegs(LEGS2);legPts=legPtsD[cur]}
 var octx=ovc.getContext("2d");
 function drawRoute(){
  octx.setTransform(DPR,0,0,DPR,0,0);octx.clearRect(0,0,W,Hh);
@@ -483,6 +507,7 @@ function render(){
  pinsEl.className=(far?"far ":"")+(cam.dist>=45?"dots":"");
  places.forEach(function(p){
   var el=pinEls[p.id],y=terrainY(p.x,p.z)+0.02,s=project(p.x,y,p.z);
+  if(p.day!==cur){el.style.display="none";return}
   if(!s||s[0]<-300||s[0]>W+300||s[1]<-300||s[1]>Hh+300){el.style.display="none";return}
   el.style.display="";
   el.style.transform="translate("+s[0].toFixed(1)+"px,"+s[1].toFixed(1)+"px)";
@@ -546,9 +571,19 @@ function select(id,o){
  if(id&&o.fly&&gl){var p=byId[id];fly({tx:p.x,tz:p.z,dist:MQ.matches?3.6:2.6,pitch:0.98,yaw:0.1},1000)}
  dirty=true;
 }
+function setDay(d){
+ cur=d;selId=null;showDet(null);renderTabs();renderList();bindList();
+ document.querySelectorAll(".st.place").forEach(function(r){r.classList.remove("on")});
+ if(gl){legPts=legPtsD[cur]||[];tw=null;fitAll();touched=false;dirty=true}
+}
 function fitAll(){
- var asp=W/Hh;
- cam.dist=Math.min(320,Math.max(70,137/asp));cam.pitch=0.92;cam.yaw=0.12;cam.tx=0;cam.tz=0;cam.ty=terrainY(0,0);dirty=true;
+ var asp=W/Hh,base=Math.min(320,Math.max(70,137/asp)),cx=0,cz=0,k=1;
+ if(cur!==1){
+  var a=1e9,b=-1e9,c=1e9,d=-1e9;
+  places.forEach(function(p){if(p.day!==cur)return;a=Math.min(a,p.x);b=Math.max(b,p.x);c=Math.min(c,p.z);d=Math.max(d,p.z)});
+  if(b>a||d>c){cx=(a+b)/2;cz=(c+d)/2;var r=Math.max((b-a)/70,(d-c)/32);k=Math.max(.42,Math.min(1,r*1.5+.15))}
+ }
+ cam.dist=base*k;cam.pitch=0.92;cam.yaw=0.12;cam.tx=cx;cam.tz=cz;cam.ty=terrainY(cx,cz);dirty=true;
 }
 /* ===== 조작 ===== */
 var ptrs={},touched=false;
