@@ -57,6 +57,7 @@ main::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;z-i
 .chip.bad{background:#fee2e2;color:#991b1b}
 .det .ad{margin-top:7px;font-size:12px;color:#475569}
 .det .schr{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px}.det .sc{font-size:11.5px;font-weight:700;line-height:15px;padding:2px 8px;border-radius:999px;white-space:nowrap}.det .sc.t{background:#e0ecff;color:#1e3a8a}.det .sc.r{background:#dcfce7;color:#166534}.det .sc.f{background:#ffedd5;color:#9a3412}.det .sc.n{background:#fee2e2;color:#991b1b}
+.det h3 .nm{min-width:0}.det h3 .sub{margin-left:6px;font-size:12px;font-weight:700;color:#64748b;letter-spacing:-.1px}.det .sc.p{background:#e0f2fe;color:#075985}
 .det .go{margin-top:3px}
 .lgl{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;color:#ff9a1f;font-size:11.5px;font-weight:800;letter-spacing:-.3px;text-shadow:0 0 3px rgba(0,0,0,.9),0 0 7px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.85);display:none}
 .det .nt{margin-top:3px;font-size:12px;color:#475569;line-height:1.45}
@@ -127,15 +128,15 @@ var LEGS=[
 ];
 var LEGCOL=["#2563eb","#2563eb","#7c3aed","#f97316","#f97316","#f97316"];
 var STOPS=[
-  {k:"place",id:"airport",n:1,name:"제주국제공항",lat:33.5071,lng:126.4916,addr:"제주 제주시 공항로 2 제주국제공항",col:"#f97316",side:"r",q:"제주국제공항",approx:false,leg:0,go:["도보",10],note:"김포 10:40 출발 → 제주 11:55 도착"},
-  {k:"place",id:"rent",n:2,name:"G car zone",lat:33.5003,lng:126.4871,addr:"제주시 공항서로 163",col:"#f97316",side:"l",q:"G car zone 제주 공항서로 163",approx:true,leg:1,go:["차량",10],arr:"12:30"},
-  {k:"place",id:"byejeju",n:3,name:"바이제주",lat:33.5092,lng:126.4784,addr:"제주 제주시 서해안로 626 A, B동",hs:"09:00–21:00",col:"#f97316",side:"r",q:"바이제주 서해안로 626",approx:true,leg:2,go:["차량",20],pk:true,arr:"12:40",dep:"13:00"},
-  {k:"place",id:"lunch",n:4,name:"보말전복손칼국수",lat:33.4952,lng:126.5371,addr:"제주 제주시 남광북3길 30 1층",hs:"09:00–18:00 · 토 휴무",col:"#f97316",side:"l",q:"보말전복손칼국수 제주시 남광북3길 30",approx:true,leg:3,go:["차량",50],pk:true,arr:"13:30",dep:"14:00",note:"웨이팅 위험"},
-  {k:"place",id:"orange",n:5,name:"카페 귤한편",lat:33.288,lng:126.5937,addr:"제주 서귀포시 516로 387",hs:"10:00–18:00 · 월 휴무",col:"#f97316",side:"r",q:"귤한편 서귀포시 516로 387",approx:true,leg:4,go:["차량",60],pk:true,arr:"15:00",dep:"16:00",fee:"체험료 ₩15,000"},
-  {k:"place",id:"falls",n:6,name:"천지연폭포",lat:33.2469,lng:126.5545,addr:"제주 서귀포시 천지동 666-2",hs:"09:00–22:00 · 입장마감 21:20",col:"#f97316",side:"l",q:"천지연폭포",approx:false,leg:5,go:["차량",5],pk:true,arr:"17:00",dep:"17:30",fee:"입장료 ₩2,000"},
-  {k:"place",id:"hotel",n:7,name:"호텔공감공간",lat:33.24362,lng:126.56245,addr:"제주 서귀포시 솔동산로22번길 5",hs:"체크인 16:00 이후",col:"#f97316",side:"r",q:"호텔공감공간 서귀포 솔동산로22번길 5",approx:true,leg:6,go:["도보",15],pk:true,arr:"17:35",dep:"18:00"},
-  {k:"place",id:"dinner",n:8,name:"천짓골식당",lat:33.2482,lng:126.5614,addr:"제주 서귀포시 중앙로41번길 4",hs:"17:30–21:30 · 17:10부터 입장 · 일 휴무",col:"#f97316",side:"l",q:"천짓골식당 서귀포 중앙로41번길 4",approx:false,leg:7,go:["도보",10],arr:"18:15",dep:"19:30"},
-  {k:"place",id:"woo",n:9,name:"우언트",lat:33.2434,lng:126.5627,addr:"제주 서귀포시 솔동산로22번길 11 2층",hs:"11:00–23:00 · 브레이크 15:00–17:00 · 라스트오더 14:00, 22:00",col:"#f97316",side:"r",q:"우언트 서귀포 솔동산로22번길 11",approx:false,arr:"19:40"}
+  {k:"place",id:"airport",n:1,name:"제주국제공항",lat:33.5071,lng:126.4916,addr:"제주 제주시 공항로 2 제주국제공항",col:"#f97316",side:"r",q:"제주국제공항",approx:false,leg:0,go:["도보",10],note:"김포 10:40 출발 → 제주 11:55 도착",sub:"제주 도착"},
+  {k:"place",id:"rent",n:2,name:"G car zone",lat:33.5003,lng:126.4871,addr:"제주시 공항서로 163",col:"#f97316",side:"l",q:"G car zone 제주 공항서로 163",approx:true,leg:1,go:["차량",10],arr:"12:30",sub:"렌트카 대여"},
+  {k:"place",id:"byejeju",n:3,name:"바이제주",lat:33.5092,lng:126.4784,addr:"제주 제주시 서해안로 626 A, B동",hs:"09:00–21:00",col:"#f97316",side:"r",q:"바이제주 서해안로 626",approx:true,leg:2,go:["차량",20],pk:true,arr:"12:40",dep:"13:00",sub:"귤조끼"},
+  {k:"place",id:"lunch",n:4,name:"보말전복손칼국수",lat:33.4952,lng:126.5371,addr:"제주 제주시 남광북3길 30 1층",hs:"09:00–18:00 · 토 휴무",col:"#f97316",side:"l",q:"보말전복손칼국수 제주시 남광북3길 30",approx:true,leg:3,go:["차량",50],pk:true,arr:"13:30",dep:"14:00",note:"웨이팅 위험",sub:"칼국수"},
+  {k:"place",id:"orange",n:5,name:"카페 귤한편",lat:33.288,lng:126.5937,addr:"제주 서귀포시 516로 387",hs:"10:00–18:00 · 월 휴무",col:"#f97316",side:"r",q:"귤한편 서귀포시 516로 387",approx:true,leg:4,go:["차량",60],pk:true,arr:"15:00",dep:"16:00",fee:"체험료 ₩15,000",sub:"감귤체험"},
+  {k:"place",id:"falls",n:6,name:"천지연폭포",lat:33.2469,lng:126.5545,addr:"제주 서귀포시 천지동 666-2",hs:"09:00–22:00 · 입장마감 21:20",col:"#f97316",side:"l",q:"천지연폭포",approx:false,leg:5,go:["차량",5],pk:true,arr:"17:00",dep:"17:30",fee:"입장료 ₩2,000",sub:"폭포 감상"},
+  {k:"place",id:"hotel",n:7,name:"호텔공감공간",lat:33.24362,lng:126.56245,addr:"제주 서귀포시 솔동산로22번길 5",hs:"체크인 16:00 이후",col:"#f97316",side:"r",q:"호텔공감공간 서귀포 솔동산로22번길 5",approx:true,leg:6,go:["도보",15],pk:true,arr:"17:35",dep:"18:00",sub:"숙소 체크인"},
+  {k:"place",id:"dinner",n:8,name:"천짓골식당",lat:33.2482,lng:126.5614,addr:"제주 서귀포시 중앙로41번길 4",hs:"17:30–21:30 · 17:10부터 입장 · 일 휴무",col:"#f97316",side:"l",q:"천짓골식당 서귀포 중앙로41번길 4",approx:false,leg:7,go:["도보",10],arr:"18:15",dep:"19:30",sub:"돔베고기"},
+  {k:"place",id:"woo",n:9,name:"우언트",lat:33.2434,lng:126.5627,addr:"제주 서귀포시 솔동산로22번길 11 2층",hs:"11:00–23:00 · 브레이크 15:00–17:00 · 라스트오더 14:00, 22:00",col:"#f97316",side:"r",q:"우언트 서귀포 솔동산로22번길 11",approx:false,arr:"19:40",sub:"닭샤브샤브"}
 ];
 var LEGS2=[
  {dur:43,dist:287,enc:"5625,2436 5640,2428 5651,2430"},
@@ -147,14 +148,14 @@ var LEGS2=[
  {dur:485,dist:6063,enc:"2939,2526 2936,2523 2935,2506 2835,2500 2768,2476 2759,2471 2725,2437 2697,2390 2654,2336 2631,2318 2598,2281 2552,2239 2536,2211 2517,2204 2507,2186 2502,2183 2501,2178"}
 ];
 var STOPS2=[
-  {k:"place",id:"d2h",n:1,name:"호텔공감공간",lat:33.24362,lng:126.56245,addr:"제주 서귀포시 솔동산로22번길 5",hs:"체크아웃 11:00까지",col:"#f97316",side:"r",q:"호텔공감공간 서귀포 솔동산로22번길 5",approx:false,pk:true,go:["도보",5],leg:0,dep:"09:50"},
-  {k:"place",id:"d2a",n:2,name:"솔동산고기국수",lat:33.24298,lng:126.56519,addr:"제주 서귀포시 부두로 23 1층",hs:"09:00–17:00 · 라스트오더 16:30 · 화 휴무",col:"#f97316",side:"l",q:"솔동산고기국수 서귀포 부두로 23",approx:false,go:["차량",10],leg:1,arr:"09:55",dep:"10:30",rsv:"10:00 예약 완료"},
-  {k:"place",id:"d2b",n:3,name:"제로정류장",lat:33.24908,lng:126.56198,addr:"제주 서귀포시 중앙로 50 1층",hs:"08:00–22:00",col:"#f97316",side:"r",q:"제로정류장 서귀포 중앙로 50",approx:false,pk:true,go:["차량",40],leg:2,arr:"10:40",dep:"11:00"},
-  {k:"place",id:"d2e",n:4,name:"바이나흐튼 크리스마스박물관",lat:33.25355,lng:126.2875,addr:"제주 서귀포시 안덕면 평화로 654",hs:"10:30–20:00",col:"#f97316",side:"l",q:"바이나흐튼 크리스마스박물관 안덕면 평화로 654",approx:false,pk:true,go:["차량",15],leg:3,arr:"11:40",dep:"12:40",fee:"입장료 ₩1,000"},
-  {k:"place",id:"d2d",n:5,name:"욜다",lat:33.27,lng:126.4125,addr:"제주 서귀포시 색달중앙로 192 1층",hs:"11:30–22:00 · 브레이크 15:30–17:00 · 라스트오더 21:00",col:"#f97316",side:"r",q:"욜다 서귀포시 색달중앙로 192",approx:true,pk:true,go:["차량",10],leg:4,arr:"12:55",dep:"15:30",rsv:"13:30 예약 완료"},
-  {k:"place",id:"d2c",n:6,name:"카멜리아힐",lat:33.29083,lng:126.36992,addr:"제주 서귀포시 안덕면 병악로 166",hs:"08:30–18:00 · 입장마감 17:00",col:"#f97316",side:"l",q:"카멜리아힐 제주 안덕면 병악로 166",approx:false,pk:true,go:["차량",20],leg:5,arr:"15:40",dep:"16:40",fee:"입장료 ₩12,000"},
-  {k:"place",id:"d2j",n:7,name:"조이하우스",lat:33.2526,lng:126.2939,addr:"제주 서귀포시 대정읍 일주서로2100번길 49",hs:"체크인 16:00 이후",col:"#f97316",side:"r",q:"조이하우스 대정읍 일주서로2100번길 49",approx:true,pk:true,go:["택시",15],leg:6,arr:"17:00",dep:"17:30"},
-  {k:"place",id:"d2f",n:8,name:"만선식당",lat:33.21785,lng:126.24993,addr:"제주 서귀포시 대정읍 하모항구로 44",hs:"10:00–21:00 · 라스트오더 20:00",col:"#f97316",side:"l",q:"만선식당 대정읍 하모항구로 44",approx:false,arr:"17:45"}
+  {k:"place",id:"d2h",n:1,name:"호텔공감공간",lat:33.24362,lng:126.56245,addr:"제주 서귀포시 솔동산로22번길 5",hs:"체크아웃 11:00까지",col:"#f97316",side:"r",q:"호텔공감공간 서귀포 솔동산로22번길 5",approx:false,pk:true,go:["도보",5],leg:0,dep:"09:50",sub:"숙소 체크아웃"},
+  {k:"place",id:"d2a",n:2,name:"솔동산고기국수",lat:33.24298,lng:126.56519,addr:"제주 서귀포시 부두로 23 1층",hs:"09:00–17:00 · 라스트오더 16:30 · 화 휴무",col:"#f97316",side:"l",q:"솔동산고기국수 서귀포 부두로 23",approx:false,go:["차량",10],leg:1,arr:"09:55",dep:"10:30",rsv:"10:00 예약 완료",sub:"고기국수"},
+  {k:"place",id:"d2b",n:3,name:"제로정류장",lat:33.24908,lng:126.56198,addr:"제주 서귀포시 중앙로 50 1층",hs:"08:00–22:00",col:"#f97316",side:"r",q:"제로정류장 서귀포 중앙로 50",approx:false,pk:true,go:["차량",40],leg:2,arr:"10:40",dep:"11:00",sub:"에그타르트 포장"},
+  {k:"place",id:"d2e",n:4,name:"바이나흐튼 크리스마스박물관",lat:33.25355,lng:126.2875,addr:"제주 서귀포시 안덕면 평화로 654",hs:"10:30–20:00",col:"#f97316",side:"l",q:"바이나흐튼 크리스마스박물관 안덕면 평화로 654",approx:false,pk:true,go:["차량",15],leg:3,arr:"11:40",dep:"12:40",fee:"입장료 ₩1,000",sub:"소품샵 구경"},
+  {k:"place",id:"d2d",n:5,name:"욜다",lat:33.27,lng:126.4125,addr:"제주 서귀포시 색달중앙로 192 1층",hs:"11:30–22:00 · 브레이크 15:30–17:00 · 라스트오더 21:00",col:"#f97316",side:"r",q:"욜다 서귀포시 색달중앙로 192",approx:true,pk:true,go:["차량",10],leg:4,arr:"12:55",dep:"15:30",rsv:"13:30 예약 완료",sub:"흑돼지삼겹살"},
+  {k:"place",id:"d2c",n:6,name:"카멜리아힐",lat:33.29083,lng:126.36992,addr:"제주 서귀포시 안덕면 병악로 166",hs:"08:30–18:00 · 입장마감 17:00",col:"#f97316",side:"l",q:"카멜리아힐 제주 안덕면 병악로 166",approx:false,pk:true,go:["차량",20],leg:5,arr:"15:40",dep:"16:40",fee:"입장료 ₩12,000",sub:"동백꽃 감상"},
+  {k:"place",id:"d2j",n:7,name:"조이하우스",lat:33.2526,lng:126.2939,addr:"제주 서귀포시 대정읍 일주서로2100번길 49",hs:"체크인 16:00 이후",col:"#f97316",side:"r",q:"조이하우스 대정읍 일주서로2100번길 49",approx:true,pk:true,go:["택시",15],leg:6,arr:"17:00",dep:"17:30",sub:"숙소 체크인"},
+  {k:"place",id:"d2f",n:8,name:"만선식당",lat:33.21785,lng:126.24993,addr:"제주 서귀포시 대정읍 하모항구로 44",hs:"10:00–21:00 · 라스트오더 20:00",col:"#f97316",side:"l",q:"만선식당 대정읍 하모항구로 44",approx:false,arr:"17:45",sub:"고등어회"}
 ];
 var LEGS3=[
  {dur:316,dist:4199,enc:"2939,2526 2936,2523 2935,2505 3169,2507 3201,2502 3246,2508 3278,2503 3297,2505 3300,2502 3298,2456"},
@@ -166,19 +167,36 @@ var LEGS3=[
  {dur:717,dist:10298,enc:"3045,4476 3055,4464 3042,4454 3010,4445 2956,4442 2927,4434 2895,4420 2837,4403 2811,4389 2796,4376 2784,4360 2766,4327 2780,4223 2779,4211 2754,4128 2737,4093 2688,4043 2645,3994 2475,3867 2460,3859 2454,3858 2450,3864 2445,3897"}
 ];
 var STOPS3=[
-  {k:"place",id:"d3a",n:1,name:"조이하우스",lat:33.2526,lng:126.2939,addr:"제주 서귀포시 대정읍 일주서로2100번길 49",hs:"체크아웃 11:00까지",col:"#f97316",side:"r",q:"조이하우스 대정읍 일주서로2100번길 49",approx:true,pk:true,go:["차량",15],leg:0,dep:"11:00"},
-  {k:"place",id:"d3b",n:2,name:"번네식당",lat:33.24573,lng:126.32975,addr:"제주 서귀포시 안덕면 일주서로 1606-10",hs:"10:00–15:30 · 라스트오더 15:00 · 수 휴무",col:"#f97316",side:"l",q:"번네식당 안덕면 일주서로 1606-10",approx:true,pk:true,go:["차량",10],leg:1,arr:"11:15",dep:"12:00"},
-  {k:"place",id:"d3c",n:3,name:"사계해안",lat:33.22458,lng:126.29922,addr:"제주 서귀포시 안덕면 사계리",col:"#f97316",side:"r",q:"사계해안 안덕면 사계리",approx:true,pk:false,go:["차량",20],leg:2,arr:"12:10",dep:"12:30"},
-  {k:"place",id:"d3d",n:4,name:"영락리방파제",lat:33.25921,lng:126.19485,addr:"제주 서귀포시 대정읍 무릉리",col:"#f97316",side:"l",q:"영락리방파제 대정읍 무릉리",approx:true,pk:false,go:["차량",15],leg:3,arr:"12:50",dep:"13:15"},
-  {k:"place",id:"d3e",n:5,name:"줄라이앤어거스트",lat:33.32636,lng:126.22249,addr:"제주 제주시 한경면 낙원로 93",hs:"10:30–17:00 · 라스트오더 16:30 · 수 휴무",col:"#f97316",side:"r",q:"줄라이앤어거스트 한경면 낙원로 93",approx:true,pk:true,go:["차량",20],leg:4,arr:"13:30",dep:"14:30"},
-  {k:"place",id:"d3f",n:6,name:"금오름",lat:33.35463,lng:126.30582,addr:"제주 제주시 한림읍 금악리 산1-1",col:"#f97316",side:"l",q:"금오름 한림읍 금악리 산1-1",approx:true,pk:true,go:["차량",25],leg:5,arr:"14:50",dep:"16:00"},
-  {k:"place",id:"d3g",n:7,name:"로맨틱새우",lat:33.44757,lng:126.30447,addr:"제주 제주시 애월읍 곽지1길 12-12",hs:"11:00–21:00 · 라스트오더 20:00 · 수 휴무",col:"#f97316",side:"r",q:"로맨틱새우 애월곽지해수욕장애월점 곽지1길 12-12",approx:true,pk:true,go:["차량",15],leg:6,arr:"16:25",dep:"16:30"},
-  {k:"place",id:"d3h",n:8,name:"톨랑톨랑",lat:33.38968,lng:126.24447,addr:"제주 제주시 한림읍 협재남2길 99",hs:"체크인 16:00 이후",col:"#f97316",side:"l",q:"톨랑톨랑 한림읍 협재남2길 99",approx:true,pk:true,arr:"16:45"}
+  {k:"place",id:"d3a",n:1,name:"조이하우스",lat:33.2526,lng:126.2939,addr:"제주 서귀포시 대정읍 일주서로2100번길 49",hs:"체크아웃 11:00까지",col:"#f97316",side:"r",q:"조이하우스 대정읍 일주서로2100번길 49",approx:true,pk:true,go:["차량",15],leg:0,dep:"11:00",sub:"숙소 체크아웃"},
+  {k:"place",id:"d3b",n:2,name:"번네식당",lat:33.24573,lng:126.32975,addr:"제주 서귀포시 안덕면 일주서로 1606-10",hs:"10:00–15:30 · 라스트오더 15:00 · 수 휴무",col:"#f97316",side:"l",q:"번네식당 안덕면 일주서로 1606-10",approx:true,pk:true,go:["차량",10],leg:1,arr:"11:15",dep:"12:00",sub:"갈치조림"},
+  {k:"place",id:"d3c",n:3,name:"사계해안",lat:33.22458,lng:126.29922,addr:"제주 서귀포시 안덕면 사계리",col:"#f97316",side:"r",q:"사계해안 안덕면 사계리",approx:true,pk:false,go:["차량",20],leg:2,arr:"12:10",dep:"12:30",sub:"바다 감상"},
+  {k:"place",id:"d3d",n:4,name:"영락리방파제",lat:33.25921,lng:126.19485,addr:"제주 서귀포시 대정읍 무릉리",col:"#f97316",side:"l",q:"영락리방파제 대정읍 무릉리",approx:true,pk:false,go:["차량",15],leg:3,arr:"12:50",dep:"13:15",sub:"돌고래 보기"},
+  {k:"place",id:"d3e",n:5,name:"줄라이앤어거스트",lat:33.32636,lng:126.22249,addr:"제주 제주시 한경면 낙원로 93",hs:"10:30–17:00 · 라스트오더 16:30 · 수 휴무",col:"#f97316",side:"r",q:"줄라이앤어거스트 한경면 낙원로 93",approx:true,pk:true,go:["차량",20],leg:4,arr:"13:30",dep:"14:30",sub:"카페"},
+  {k:"place",id:"d3f",n:6,name:"금오름",lat:33.35463,lng:126.30582,addr:"제주 제주시 한림읍 금악리 산1-1",col:"#f97316",side:"l",q:"금오름 한림읍 금악리 산1-1",approx:true,pk:true,go:["차량",25],leg:5,arr:"14:50",dep:"16:00",sub:"오름 감상"},
+  {k:"place",id:"d3g",n:7,name:"로맨틱새우",lat:33.44757,lng:126.30447,addr:"제주 제주시 애월읍 곽지1길 12-12",hs:"11:00–21:00 · 라스트오더 20:00 · 수 휴무",col:"#f97316",side:"r",q:"로맨틱새우 애월곽지해수욕장애월점 곽지1길 12-12",approx:true,pk:true,go:["차량",15],leg:6,arr:"16:25",dep:"16:30",sub:"포장"},
+  {k:"place",id:"d3h",n:8,name:"톨랑톨랑",lat:33.38968,lng:126.24447,addr:"제주 제주시 한림읍 협재남2길 99",hs:"체크인 16:00 이후",col:"#f97316",side:"l",q:"톨랑톨랑 한림읍 협재남2길 99",approx:true,pk:true,arr:"16:45",sub:"숙소 체크인"}
 ];
-var DAYS=[{id:1,label:"1일차",date:"12/15 (화)",has:true},{id:2,label:"2일차",date:"12/16 (수)",has:true},{id:3,label:"3일차",date:"12/17 (목)",has:true},{id:4,label:"4일차",date:"12/18 (금)"}];
+var LEGS4=[
+ {dur:269,dist:3469,enc:"2445,3897 2452,3860 2456,3856 2469,3862 2642,3991 2688,4042"},
+ {dur:311,dist:3519,enc:"2688,4042 2693,4046 2698,4043 2693,4049 2645,3994 2569,3937 2533,3939 2493,3949 2470,3951 2440,3969 2447,3975 2447,3990 2454,3989"},
+ {dur:877,dist:12203,enc:"2454,3989 2447,3990 2446,3987 2447,3975 2476,3997 2501,4008 2512,4018 2522,4035 2540,4047 2555,4053 2574,4052 2603,4055 2616,4073 2635,4090 2689,4126 2692,4149 2680,4184 2737,4209 2781,4221 2767,4327 2788,4365 2805,4383 2839,4403 2892,4419 2931,4435 2956,4441 3010,4444 3047,4456 3085,4492 3092,4559 3109,4585 3127,4596 3208,4612 3203,4638 3204,4644 3207,4643"},
+ {dur:182,dist:2088,enc:"3207,4643 3204,4644 3203,4638 3208,4612 3247,4619 3269,4614 3278,4608 3287,4597 3300,4594 3315,4580 3348,4567 3358,4554"},
+ {dur:529,dist:6888,enc:"3358,4554 3375,4532 3389,4525 3434,4523 3467,4546 3471,4553 3482,4556 3488,4566 3522,4584 3568,4640 3580,4676 3597,4681 3671,4713 3778,4750 3841,4764 3889,4781 3956,4794"},
+ {dur:871,dist:12831,enc:"3956,4794 3970,4799 4030,4831 4103,4850 4175,4881 4237,4920 4251,4924 4308,4930 4374,4942 4409,4933 4428,4932 4523,4952 4577,4955 4664,4941 4762,4936 4828,4971 4869,5001 4928,5031 4950,5039 4995,5040 5016,5045 5051,5040 5061,5040 5082,5054 5099,5083 5104,5088 5189,5123 5200,5115"}
+];
+var STOPS4=[
+  {k:"place",id:"d4a",n:1,name:"톨랑톨랑",lat:33.38968,lng:126.24447,addr:"제주 제주시 한림읍 협재남2길 99",hs:"체크아웃 11:00까지",col:"#f97316",side:"r",q:"톨랑톨랑 한림읍 협재남2길 99",approx:true,sub:"숙소 체크아웃",pk:true,go:["차량",5],leg:0,dep:"11:00"},
+  {k:"place",id:"d4b",n:2,name:"한림간장게장",lat:33.40416,lng:126.26881,addr:"제주 제주시 한림읍 일주서로 5167 A동 3층",hs:"11:00–20:30 · 라스트오더 19:50",col:"#f97316",side:"l",q:"한림간장게장 한림읍 일주서로 5167",approx:true,sub:"간장게장",pk:true,go:["차량",5],leg:1,arr:"11:05",dep:"12:00"},
+  {k:"place",id:"d4c",n:3,name:"보롬사진관",lat:33.39889,lng:126.24536,addr:"제주 제주시 한림읍 협재1길 27-6 1층",hs:"06:40–22:00",col:"#f97316",side:"r",q:"보롬사진관 한림읍 협재1길 27-6",approx:true,sub:"바다네컷",pk:true,pkn:"협재포구 주차",go:["차량",30],leg:2,arr:"12:05",dep:"12:30"},
+  {k:"place",id:"d4d",n:4,name:"픽업카페",lat:33.46431,lng:126.32066,addr:"제주 제주시 애월읍 애월로1길 24-15",hs:"10:00–18:00",col:"#f97316",side:"l",q:"픽업카페 애월읍 애월로1길 24-15",approx:true,sub:"소금빵 포장",pk:true,pkn:"애월카페거리 주차장",go:["차량",10],leg:3,arr:"13:00",dep:"13:30"},
+  {k:"place",id:"d4e",n:5,name:"애월책방 이다",lat:33.45544,lng:126.33579,addr:"제주 제주시 애월읍 고내북동길 15 1층",hs:"10:30–17:30 · 화 휴무",col:"#f97316",side:"r",q:"애월책방 이다 애월읍 고내북동길 15",approx:true,sub:"서점",pk:true,go:["차량",20],leg:4,arr:"13:40",dep:"14:10"},
+  {k:"place",id:"d4f",n:6,name:"토토네",lat:33.4794,lng:126.39561,addr:"제주 제주시 애월읍 하귀10길 49-2 102호",hs:"11:00–18:30 · 라스트오더 18:00 · 월·화 휴무",col:"#f97316",side:"l",q:"토토네 애월읍 하귀10길 49-2",approx:true,sub:"에그타르트",pk:true,go:["차량",40],leg:5,arr:"14:30",dep:"16:00"},
+  {k:"place",id:"d4g",n:7,name:"우진해장국",lat:33.51148,lng:126.51996,addr:"제주 제주시 서사로 11",hs:"본관 06:00–22:00 · 별관 08:00–16:00",col:"#f97316",side:"r",q:"우진해장국 제주시 서사로 11",approx:false,sub:"고사리육개장",pk:true,pkn:"GS삼도관덕점·성내지구공영주차장",arr:"16:40"}
+];
+var DAYS=[{id:1,label:"1일차",date:"12/15 (화)",has:true},{id:2,label:"2일차",date:"12/16 (수)",has:true},{id:3,label:"3일차",date:"12/17 (목)",has:true},{id:4,label:"4일차",date:"12/18 (금)",has:true}];
 var cur=1;
-STOPS.forEach(function(s){s.day=1});STOPS2.forEach(function(s){s.day=2});STOPS3.forEach(function(s){s.day=3});
-var places=STOPS.concat(STOPS2,STOPS3).filter(function(s){return s.k==="place"});
+STOPS.forEach(function(s){s.day=1});STOPS2.forEach(function(s){s.day=2});STOPS3.forEach(function(s){s.day=3});STOPS4.forEach(function(s){s.day=4});
+var places=STOPS.concat(STOPS2,STOPS3,STOPS4).filter(function(s){return s.k==="place"});
 var byId={};places.forEach(function(p){byId[p.id]=p});
 
 function $(s){return document.querySelector(s)}
@@ -201,7 +219,7 @@ renderTabs();
 $("#tabs").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".tab");if(!b||b.disabled)return;var d=+b.dataset.day;if(d!==cur)setDay(d)});
 function shortName(s){return s.name.replace(" 렌트카 수령","").replace("감귤체험 카페 · ","").replace(" 크리스마스박물관","").replace("카페 ","")}
 function renderList(){
-$("#list").innerHTML=(cur===1?STOPS:cur===2?STOPS2:STOPS3).map(function(s,i,arr){
+$("#list").innerHTML=(cur===1?STOPS:cur===2?STOPS2:cur===3?STOPS3:STOPS4).map(function(s,i,arr){
  if(s.k==="move")return"";
  if(s.k==="stay")return'<span class="stay">숙소 미정</span>';
  var h='<button class="st place" data-id="'+s.id+'"><span class="badge">'+s.n+'</span><b>'+esc(shortName(s))+'</b></button>';
@@ -218,7 +236,7 @@ function pkIcon(on){
 }
 function goLine(s){
  if(!s.go)return"";
- var arr=s.day===3?STOPS3:s.day===2?STOPS2:STOPS,nx=null,i;
+ var arr=s.day===4?STOPS4:s.day===3?STOPS3:s.day===2?STOPS2:STOPS,nx=null,i;
  for(i=arr.indexOf(s)+1;i<arr.length;i++)if(arr[i].k==="place"){nx=arr[i];break}
  if(!nx)return"";
  return'<div class="ad go">'+esc(shortName(nx))+'까지 '+s.go[0]+' 약 '+s.go[1]+'분</div>';
@@ -230,13 +248,14 @@ function schRow(s){
  else if(s.dep)c.push('<span class="sc t">'+s.dep+' 출발</span>');
  if(s.rsv)c.push('<span class="sc r">'+esc(s.rsv)+'</span>');
  if(s.fee)c.push('<span class="sc f">'+esc(s.fee)+'</span>');
+ if(s.pkn)c.push('<span class="sc p">'+esc(s.pkn)+'</span>');
  if(s.note)c.push('<span class="sc n">'+esc(s.note)+'</span>');
  return c.length?'<div class="schr">'+c.join("")+'</div>':"";
 }
 function showDet(s){
  if(!s){detEl.classList.remove("show");return}
  var st=status(s);
- detEl.innerHTML='<button class="x" aria-label="닫기">×</button><h3><span class="badge">'+s.n+'</span>'+esc(s.name)+'</h3>'+
+ detEl.innerHTML='<button class="x" aria-label="닫기">×</button><h3><span class="badge">'+s.n+'</span><span class="nm">'+esc(s.name)+(s.sub?'<span class="sub">*'+esc(s.sub)+'</span>':"")+'</span></h3>'+
   ((s.hs||s.pk!==undefined)?'<div class="meta">'+(s.hs?'<span class="chip">'+esc(s.hs)+'</span>':"")+(s.pk!==undefined?pkIcon(s.pk):"")+'</div>':"")+
   schRow(s)+'<div class="ad">'+esc(s.addr)+'</div>'+goLine(s)+
   '<div class="links"><a href="'+naver(s.q)+'" target="_blank" rel="noopener">네이버 지도</a></div>';
@@ -496,8 +515,8 @@ function buildLegs(LG){
  });
 }
 var lglabs=[];
-function makeRoute(){legPtsD[1]=buildLegs(LEGS);legPtsD[2]=buildLegs(LEGS2);legPtsD[3]=buildLegs(LEGS3);legPts=legPtsD[cur];
- [[1,STOPS,legPtsD[1]],[2,STOPS2,legPtsD[2]],[3,STOPS3,legPtsD[3]]].forEach(function(g){
+function makeRoute(){legPtsD[1]=buildLegs(LEGS);legPtsD[2]=buildLegs(LEGS2);legPtsD[3]=buildLegs(LEGS3);legPtsD[4]=buildLegs(LEGS4);legPts=legPtsD[cur];
+ [[1,STOPS,legPtsD[1]],[2,STOPS2,legPtsD[2]],[3,STOPS3,legPtsD[3]],[4,STOPS4,legPtsD[4]]].forEach(function(g){
   g[1].forEach(function(st){
    if(st.k!=="place"||!st.go||st.leg===undefined)return;
    var pts=g[2][st.leg];if(!pts||pts.length<2)return;
