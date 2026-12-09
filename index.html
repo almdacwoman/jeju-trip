@@ -156,10 +156,29 @@ var STOPS2=[
   {k:"place",id:"d2j",n:7,name:"조이하우스",lat:33.2526,lng:126.2939,addr:"제주 서귀포시 대정읍 일주서로2100번길 49",hs:"체크인 16:00 이후",col:"#f97316",side:"r",q:"조이하우스 대정읍 일주서로2100번길 49",approx:true,pk:true,go:["택시",15],leg:6,arr:"17:00",dep:"17:30"},
   {k:"place",id:"d2f",n:8,name:"만선식당",lat:33.21785,lng:126.24993,addr:"제주 서귀포시 대정읍 하모항구로 44",hs:"10:00–21:00 · 라스트오더 20:00",col:"#f97316",side:"l",q:"만선식당 대정읍 하모항구로 44",approx:false,arr:"17:45"}
 ];
-var DAYS=[{id:1,label:"1일차",date:"12/15 (화)",has:true},{id:2,label:"2일차",date:"12/16 (수)",has:true},{id:3,label:"3일차",date:"12/17 (목)"},{id:4,label:"4일차",date:"12/18 (금)"}];
+var LEGS3=[
+ {dur:316,dist:4199,enc:"2939,2526 2936,2523 2935,2505 3169,2507 3201,2502 3246,2508 3278,2503 3297,2505 3300,2502 3298,2456"},
+ {dur:376,dist:4127,enc:"3298,2456 3276,2445 3263,2433 3250,2424 3194,2402 3160,2375 3142,2366 3122,2361 3109,2364 3101,2361 3082,2349 3087,2321 3076,2282 3064,2285 3016,2271 2990,2249"},
+ {dur:1157,dist:13146,enc:"2990,2249 2999,2255 2992,2264 2991,2268 2942,2277 2941,2274 2891,2266 2835,2267 2792,2260 2720,2263 2675,2256 2657,2250 2649,2254 2647,2261 2624,2257 2595,2283 2579,2277 2558,2277 2484,2294 2359,2353 2331,2409 2321,2415 2291,2424 2240,2453 2186,2494 2125,2546 2109,2563 2072,2615 2048,2635 1958,2672 1931,2635 1936,2627 1931,2614 1935,2605 1936,2594 1940,2588 1949,2592"},
+ {dur:865,dist:10319,enc:"1949,2592 1940,2588 1936,2594 1935,2605 1931,2614 1936,2627 1931,2635 1958,2672 1921,2689 1908,2701 1897,2716 1891,2735 1878,2819 1844,2888 1837,2912 1835,2951 1858,3021 1860,3053 1874,3059 1930,3073 1964,3087 1978,3096 2004,3117 2038,3156 2072,3171 2094,3184 2104,3201 2139,3240 2166,3260 2183,3284 2225,3264"},
+ {dur:1175,dist:11433,enc:"2225,3264 2215,3269 2213,3277 2215,3289 2220,3297 2217,3303 2237,3322 2267,3338 2272,3353 2286,3358 2386,3372 2399,3381 2451,3400 2478,3404 2511,3398 2554,3453 2561,3471 2561,3503 2569,3514 2641,3567 2679,3582 2693,3585 2714,3585 2765,3570 2847,3570 2905,3566 2953,3573 2968,3571 2980,3563 2985,3542 2994,3528 3023,3508 3053,3497 3059,3514 3074,3528 3081,3544 3079,3556 3074,3565 3070,3554 3061,3547"},
+ {dur:1277,dist:14613,enc:"3061,3547 3070,3554 3074,3565 3079,3556 3081,3544 3074,3528 3059,3514 3053,3497 3032,3504 3015,3513 2989,3534 2979,3563 2970,3570 2953,3573 2946,3577 2927,3619 2917,3632 2875,3661 2839,3699 2837,3703 2841,3723 2856,3764 2855,3797 2846,3812 2838,3835 2836,3854 2818,3870 2784,3923 2802,3940 2851,3972 2875,3996 2891,4021 2907,4057 2926,4068 2952,4092 2958,4103 2961,4112 2960,4151 2965,4173 2974,4243 2985,4295 2976,4346 2968,4367 2976,4405 2968,4419 2961,4423 2956,4441 3006,4444 3043,4454 3056,4463 3045,4476"},
+ {dur:717,dist:10298,enc:"3045,4476 3055,4464 3042,4454 3010,4445 2956,4442 2927,4434 2895,4420 2837,4403 2811,4389 2796,4376 2784,4360 2766,4327 2780,4223 2779,4211 2754,4128 2737,4093 2688,4043 2645,3994 2475,3867 2460,3859 2454,3858 2450,3864 2445,3897"}
+];
+var STOPS3=[
+  {k:"place",id:"d3a",n:1,name:"조이하우스",lat:33.2526,lng:126.2939,addr:"제주 서귀포시 대정읍 일주서로2100번길 49",hs:"체크아웃 11:00까지",col:"#f97316",side:"r",q:"조이하우스 대정읍 일주서로2100번길 49",approx:true,pk:true,go:["차량",15],leg:0,dep:"11:00"},
+  {k:"place",id:"d3b",n:2,name:"번네식당",lat:33.24573,lng:126.32975,addr:"제주 서귀포시 안덕면 일주서로 1606-10",hs:"10:00–15:30 · 라스트오더 15:00 · 수 휴무",col:"#f97316",side:"l",q:"번네식당 안덕면 일주서로 1606-10",approx:true,pk:true,go:["차량",10],leg:1,arr:"11:15",dep:"12:00"},
+  {k:"place",id:"d3c",n:3,name:"사계해안",lat:33.22458,lng:126.29922,addr:"제주 서귀포시 안덕면 사계리",col:"#f97316",side:"r",q:"사계해안 안덕면 사계리",approx:true,pk:false,go:["차량",20],leg:2,arr:"12:10",dep:"12:30"},
+  {k:"place",id:"d3d",n:4,name:"영락리방파제",lat:33.25921,lng:126.19485,addr:"제주 서귀포시 대정읍 무릉리",col:"#f97316",side:"l",q:"영락리방파제 대정읍 무릉리",approx:true,pk:false,go:["차량",15],leg:3,arr:"12:50",dep:"13:15"},
+  {k:"place",id:"d3e",n:5,name:"줄라이앤어거스트",lat:33.32636,lng:126.22249,addr:"제주 제주시 한경면 낙원로 93",hs:"10:30–17:00 · 라스트오더 16:30 · 수 휴무",col:"#f97316",side:"r",q:"줄라이앤어거스트 한경면 낙원로 93",approx:true,pk:true,go:["차량",20],leg:4,arr:"13:30",dep:"14:30"},
+  {k:"place",id:"d3f",n:6,name:"금오름",lat:33.35463,lng:126.30582,addr:"제주 제주시 한림읍 금악리 산1-1",col:"#f97316",side:"l",q:"금오름 한림읍 금악리 산1-1",approx:true,pk:true,go:["차량",25],leg:5,arr:"14:50",dep:"16:00"},
+  {k:"place",id:"d3g",n:7,name:"로맨틱새우",lat:33.44757,lng:126.30447,addr:"제주 제주시 애월읍 곽지1길 12-12",hs:"11:00–21:00 · 라스트오더 20:00 · 수 휴무",col:"#f97316",side:"r",q:"로맨틱새우 애월곽지해수욕장애월점 곽지1길 12-12",approx:true,pk:true,go:["차량",15],leg:6,arr:"16:25",dep:"16:30"},
+  {k:"place",id:"d3h",n:8,name:"톨랑톨랑",lat:33.38968,lng:126.24447,addr:"제주 제주시 한림읍 협재남2길 99",hs:"체크인 16:00 이후",col:"#f97316",side:"l",q:"톨랑톨랑 한림읍 협재남2길 99",approx:true,pk:true,arr:"16:45"}
+];
+var DAYS=[{id:1,label:"1일차",date:"12/15 (화)",has:true},{id:2,label:"2일차",date:"12/16 (수)",has:true},{id:3,label:"3일차",date:"12/17 (목)",has:true},{id:4,label:"4일차",date:"12/18 (금)"}];
 var cur=1;
-STOPS.forEach(function(s){s.day=1});STOPS2.forEach(function(s){s.day=2});
-var places=STOPS.concat(STOPS2).filter(function(s){return s.k==="place"});
+STOPS.forEach(function(s){s.day=1});STOPS2.forEach(function(s){s.day=2});STOPS3.forEach(function(s){s.day=3});
+var places=STOPS.concat(STOPS2,STOPS3).filter(function(s){return s.k==="place"});
 var byId={};places.forEach(function(p){byId[p.id]=p});
 
 function $(s){return document.querySelector(s)}
@@ -182,7 +201,7 @@ renderTabs();
 $("#tabs").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".tab");if(!b||b.disabled)return;var d=+b.dataset.day;if(d!==cur)setDay(d)});
 function shortName(s){return s.name.replace(" 렌트카 수령","").replace("감귤체험 카페 · ","").replace(" 크리스마스박물관","").replace("카페 ","")}
 function renderList(){
-$("#list").innerHTML=(cur===1?STOPS:STOPS2).map(function(s,i,arr){
+$("#list").innerHTML=(cur===1?STOPS:cur===2?STOPS2:STOPS3).map(function(s,i,arr){
  if(s.k==="move")return"";
  if(s.k==="stay")return'<span class="stay">숙소 미정</span>';
  var h='<button class="st place" data-id="'+s.id+'"><span class="badge">'+s.n+'</span><b>'+esc(shortName(s))+'</b></button>';
@@ -199,7 +218,7 @@ function pkIcon(on){
 }
 function goLine(s){
  if(!s.go)return"";
- var arr=s.day===2?STOPS2:STOPS,nx=null,i;
+ var arr=s.day===3?STOPS3:s.day===2?STOPS2:STOPS,nx=null,i;
  for(i=arr.indexOf(s)+1;i<arr.length;i++)if(arr[i].k==="place"){nx=arr[i];break}
  if(!nx)return"";
  return'<div class="ad go">'+esc(shortName(nx))+'까지 '+s.go[0]+' 약 '+s.go[1]+'분</div>';
@@ -477,8 +496,8 @@ function buildLegs(LG){
  });
 }
 var lglabs=[];
-function makeRoute(){legPtsD[1]=buildLegs(LEGS);legPtsD[2]=buildLegs(LEGS2);legPts=legPtsD[cur];
- [[1,STOPS,legPtsD[1]],[2,STOPS2,legPtsD[2]]].forEach(function(g){
+function makeRoute(){legPtsD[1]=buildLegs(LEGS);legPtsD[2]=buildLegs(LEGS2);legPtsD[3]=buildLegs(LEGS3);legPts=legPtsD[cur];
+ [[1,STOPS,legPtsD[1]],[2,STOPS2,legPtsD[2]],[3,STOPS3,legPtsD[3]]].forEach(function(g){
   g[1].forEach(function(st){
    if(st.k!=="place"||!st.go||st.leg===undefined)return;
    var pts=g[2][st.leg];if(!pts||pts.length<2)return;
