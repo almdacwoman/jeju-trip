@@ -53,6 +53,8 @@ main::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;z-i
 .chip.unk{background:#fef3c7;color:#92400e}
 .chip.bad{background:#fee2e2;color:#991b1b}
 .det .ad{margin-top:7px;font-size:12px;color:#475569}
+.det .go{margin-top:3px}
+.lgl{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;color:#ff9a1f;font-size:11.5px;font-weight:800;letter-spacing:-.3px;text-shadow:0 0 3px rgba(0,0,0,.9),0 0 7px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.85);display:none}
 .det .nt{margin-top:3px;font-size:12px;color:#475569;line-height:1.45}
 .links{display:flex;gap:6px;margin-top:9px}
 .links a{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--blue);text-decoration:none;border:0;border-radius:9px;padding:8px 0;background:rgba(244,248,255,.9)}
@@ -121,14 +123,14 @@ var LEGS=[
 ];
 var LEGCOL=["#2563eb","#2563eb","#7c3aed","#f97316","#f97316","#f97316"];
 var STOPS=[
-  {k:"place",id:"airport",n:1,name:"제주국제공항",lat:33.5071,lng:126.4916,addr:"제주 제주시 공항로 2 제주국제공항",col:"#f97316",side:"r",q:"제주국제공항",approx:false,leg:0},
-  {k:"place",id:"rent",n:2,name:"G car zone",lat:33.5003,lng:126.4871,addr:"제주시 공항서로 163",col:"#f97316",side:"l",q:"G car zone 제주 공항서로 163",approx:true,leg:1},
-  {k:"place",id:"byejeju",n:3,name:"바이제주",lat:33.5092,lng:126.4784,addr:"제주 제주시 서해안로 626 A, B동",hs:"09:00–21:00",col:"#f97316",side:"r",q:"바이제주 서해안로 626",approx:true,leg:2},
-  {k:"place",id:"lunch",n:4,name:"보말전복손칼국수",lat:33.4952,lng:126.5371,addr:"제주 제주시 남광북3길 30 1층",hs:"09:00–18:00 · 토 휴무",col:"#f97316",side:"l",q:"보말전복손칼국수 제주시 남광북3길 30",approx:true,leg:3},
-  {k:"place",id:"orange",n:5,name:"카페 귤한편",lat:33.288,lng:126.5937,addr:"제주 서귀포시 516로 387",hs:"10:00–18:00 · 월 휴무",col:"#f97316",side:"r",q:"귤한편 서귀포시 516로 387",approx:true,leg:4},
-  {k:"place",id:"falls",n:6,name:"천지연폭포",lat:33.2469,lng:126.5545,addr:"제주 서귀포시 천지동 666-2",hs:"09:00–22:00 · 입장마감 21:20",col:"#f97316",side:"l",q:"천지연폭포",approx:false,leg:5},
-  {k:"place",id:"hotel",n:7,name:"호텔공감공간",lat:33.24362,lng:126.56245,addr:"제주 서귀포시 솔동산로22번길 5",hs:"체크인 16:00 이후",col:"#f97316",side:"r",q:"호텔공감공간 서귀포 솔동산로22번길 5",approx:true,leg:6},
-  {k:"place",id:"dinner",n:8,name:"천짓골식당",lat:33.2482,lng:126.5614,addr:"제주 서귀포시 중앙로41번길 4",hs:"17:30–21:30 · 17:10부터 입장 · 일 휴무",col:"#f97316",side:"l",q:"천짓골식당 서귀포 중앙로41번길 4",approx:false,leg:7},
+  {k:"place",id:"airport",n:1,name:"제주국제공항",lat:33.5071,lng:126.4916,addr:"제주 제주시 공항로 2 제주국제공항",col:"#f97316",side:"r",q:"제주국제공항",approx:false,leg:0,go:["도보",10]},
+  {k:"place",id:"rent",n:2,name:"G car zone",lat:33.5003,lng:126.4871,addr:"제주시 공항서로 163",col:"#f97316",side:"l",q:"G car zone 제주 공항서로 163",approx:true,leg:1,go:["차량",10]},
+  {k:"place",id:"byejeju",n:3,name:"바이제주",lat:33.5092,lng:126.4784,addr:"제주 제주시 서해안로 626 A, B동",hs:"09:00–21:00",col:"#f97316",side:"r",q:"바이제주 서해안로 626",approx:true,leg:2,go:["차량",20]},
+  {k:"place",id:"lunch",n:4,name:"보말전복손칼국수",lat:33.4952,lng:126.5371,addr:"제주 제주시 남광북3길 30 1층",hs:"09:00–18:00 · 토 휴무",col:"#f97316",side:"l",q:"보말전복손칼국수 제주시 남광북3길 30",approx:true,leg:3,go:["차량",50]},
+  {k:"place",id:"orange",n:5,name:"카페 귤한편",lat:33.288,lng:126.5937,addr:"제주 서귀포시 516로 387",hs:"10:00–18:00 · 월 휴무",col:"#f97316",side:"r",q:"귤한편 서귀포시 516로 387",approx:true,leg:4,go:["차량",60]},
+  {k:"place",id:"falls",n:6,name:"천지연폭포",lat:33.2469,lng:126.5545,addr:"제주 서귀포시 천지동 666-2",hs:"09:00–22:00 · 입장마감 21:20",col:"#f97316",side:"l",q:"천지연폭포",approx:false,leg:5,go:["차량",5]},
+  {k:"place",id:"hotel",n:7,name:"호텔공감공간",lat:33.24362,lng:126.56245,addr:"제주 서귀포시 솔동산로22번길 5",hs:"체크인 16:00 이후",col:"#f97316",side:"r",q:"호텔공감공간 서귀포 솔동산로22번길 5",approx:true,leg:6,go:["도보",15]},
+  {k:"place",id:"dinner",n:8,name:"천짓골식당",lat:33.2482,lng:126.5614,addr:"제주 서귀포시 중앙로41번길 4",hs:"17:30–21:30 · 17:10부터 입장 · 일 휴무",col:"#f97316",side:"l",q:"천짓골식당 서귀포 중앙로41번길 4",approx:false,leg:7,go:["도보",10]},
   {k:"place",id:"woo",n:9,name:"우언트",lat:33.2434,lng:126.5627,addr:"제주 서귀포시 솔동산로22번길 11 2층",hs:"11:00–23:00 · 브레이크 15:00–17:00 · 라스트오더 14:00, 22:00",col:"#f97316",side:"r",q:"우언트 서귀포 솔동산로22번길 11",approx:false}
 ];
 var LEGS2=[
@@ -183,12 +185,19 @@ $("#list").scrollLeft=0;
 }
 renderList();
 var detEl=$("#det");
+function goLine(s){
+ if(!s.go)return"";
+ var arr=s.day===2?STOPS2:STOPS,nx=null,i;
+ for(i=arr.indexOf(s)+1;i<arr.length;i++)if(arr[i].k==="place"){nx=arr[i];break}
+ if(!nx)return"";
+ return'<div class="ad go">'+esc(shortName(nx))+'까지 '+s.go[0]+' 약 '+s.go[1]+'분</div>';
+}
 function showDet(s){
  if(!s){detEl.classList.remove("show");return}
  var st=status(s);
  detEl.innerHTML='<button class="x" aria-label="닫기">×</button><h3><span class="badge">'+s.n+'</span>'+esc(s.name)+'</h3>'+
   (s.hs?'<div class="meta"><span class="chip">'+esc(s.hs)+'</span></div>':"")+
-  '<div class="ad">'+esc(s.addr)+'</div>'+
+  '<div class="ad">'+esc(s.addr)+'</div>'+goLine(s)+
   '<div class="links"><a href="'+naver(s.q)+'" target="_blank" rel="noopener">네이버 지도</a></div>';
  detEl.querySelector(".x").addEventListener("click",function(){select(null)});
  detEl.classList.add("show");
@@ -445,7 +454,20 @@ function buildLegs(LG){
   return out.map(function(p){return[p[0],terrainY(p[0],p[1])+0.02,p[1]]});
  });
 }
-function makeRoute(){legPtsD[1]=buildLegs(LEGS);legPtsD[2]=buildLegs(LEGS2);legPts=legPtsD[cur]}
+var lglabs=[];
+function makeRoute(){legPtsD[1]=buildLegs(LEGS);legPtsD[2]=buildLegs(LEGS2);legPts=legPtsD[cur];
+ [[1,STOPS,legPtsD[1]],[2,STOPS2,legPtsD[2]]].forEach(function(g){
+  g[1].forEach(function(st){
+   if(st.k!=="place"||!st.go||st.leg===undefined)return;
+   var pts=g[2][st.leg];if(!pts||pts.length<2)return;
+   var tot=0,i,seg=[];for(i=0;i<pts.length-1;i++){var d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][2]-pts[i][2]);seg.push(d);tot+=d}
+   var acc=0,half=tot/2,p=pts[0];for(i=0;i<seg.length;i++){if(acc+seg[i]>=half){var t=seg[i]?(half-acc)/seg[i]:0;p=[pts[i][0]+(pts[i+1][0]-pts[i][0])*t,pts[i][1]+(pts[i+1][1]-pts[i][1])*t,pts[i][2]+(pts[i+1][2]-pts[i][2])*t];break}acc+=seg[i]}
+   var el=document.createElement("div");el.className="lgl";el.textContent=st.go[0]+" "+st.go[1]+"분";pinsEl.appendChild(el);
+   var nx=null,k2;for(k2=g[1].indexOf(st)+1;k2<g[1].length;k2++)if(g[1][k2].k==="place"){nx=g[1][k2];break}
+   lglabs.push({el:el,day:g[0],x:p[0],y:p[1],z:p[2],a:st,b:nx});
+  });
+ });
+}
 var octx=ovc.getContext("2d");
 function drawRoute(){
  octx.setTransform(DPR,0,0,DPR,0,0);octx.clearRect(0,0,W,Hh);
@@ -516,6 +538,18 @@ function render(){
   el.style.zIndex=String(Math.max(1,Math.round(30000-s[2]*100)));
   el.classList.toggle("dim",hidden(p.x,y,p.z));
   el.classList.toggle("sel",p.id===selId);
+ });
+ var placedL=[];
+ lglabs.forEach(function(l){
+  if(l.day!==cur||cam.dist>=80||!l.b){l.el.style.display="none";return}
+  var s=project(l.x,l.y,l.z),sa=project(l.a.x,terrainY(l.a.x,l.a.z),l.a.z),sb=project(l.b.x,terrainY(l.b.x,l.b.z),l.b.z);
+  if(!sa||!sb||Math.hypot(sa[0]-sb[0],sa[1]-sb[1])<130){l.el.style.display="none";return}
+  if(!s||s[0]<-60||s[0]>W+60||s[1]<-60||s[1]>Hh+60||hidden(l.x,l.y,l.z)){l.el.style.display="none";return}
+  var ly=s[1],q;
+  for(q=0;q<placedL.length;q++){if(Math.abs(placedL[q][0]-s[0])<70&&Math.abs(placedL[q][1]-ly)<15){ly=placedL[q][1]+16;q=-1}}
+  placedL.push([s[0],ly]);
+  l.el.style.display="block";
+  l.el.style.transform="translate("+s[0].toFixed(1)+"px,"+ly.toFixed(1)+"px) translate(-50%,-135%)";
  });
  pills.forEach(function(p){
   var y=terrainY(p.x,p.z),s=project(p.x,y+0.15,p.z);
