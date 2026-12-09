@@ -47,7 +47,10 @@ main::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;z-i
 .det{position:absolute;left:50%;top:52%;z-index:8;width:min(360px,calc(100% - 20px));transform:translate(-50%,10px);opacity:0;pointer-events:none;border-radius:16px;padding:11px 13px;background:rgba(255,255,255,.86);transition:opacity .2s,transform .2s;max-height:50vh;overflow:auto}
 .det.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .det h3{margin:0;font-size:14.5px;letter-spacing:-.2px;display:flex;align-items:center;gap:7px;padding-right:30px}
-.det .meta{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px;font-size:11.5px}
+.det .meta{margin-top:7px;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;font-size:11.5px}
+.det .meta .chip{min-width:0;flex:0 1 auto}
+.det .meta .chip{line-height:15px}
+.pk{display:block;width:28px;height:21px;flex:none}
 .chip{border-radius:999px;padding:3px 9px;background:rgba(17,24,39,.07);color:#334155;font-weight:700}
 .chip.ok{background:#dcfce7;color:#166534}
 .chip.unk{background:#fef3c7;color:#92400e}
@@ -123,15 +126,15 @@ var LEGS=[
 ];
 var LEGCOL=["#2563eb","#2563eb","#7c3aed","#f97316","#f97316","#f97316"];
 var STOPS=[
-  {k:"place",id:"airport",n:1,name:"제주국제공항",lat:33.5071,lng:126.4916,addr:"제주 제주시 공항로 2 제주국제공항",col:"#f97316",side:"r",q:"제주국제공항",approx:false,leg:0,go:["도보",10]},
-  {k:"place",id:"rent",n:2,name:"G car zone",lat:33.5003,lng:126.4871,addr:"제주시 공항서로 163",col:"#f97316",side:"l",q:"G car zone 제주 공항서로 163",approx:true,leg:1,go:["차량",10]},
-  {k:"place",id:"byejeju",n:3,name:"바이제주",lat:33.5092,lng:126.4784,addr:"제주 제주시 서해안로 626 A, B동",hs:"09:00–21:00",col:"#f97316",side:"r",q:"바이제주 서해안로 626",approx:true,leg:2,go:["차량",20]},
-  {k:"place",id:"lunch",n:4,name:"보말전복손칼국수",lat:33.4952,lng:126.5371,addr:"제주 제주시 남광북3길 30 1층",hs:"09:00–18:00 · 토 휴무",col:"#f97316",side:"l",q:"보말전복손칼국수 제주시 남광북3길 30",approx:true,leg:3,go:["차량",50]},
-  {k:"place",id:"orange",n:5,name:"카페 귤한편",lat:33.288,lng:126.5937,addr:"제주 서귀포시 516로 387",hs:"10:00–18:00 · 월 휴무",col:"#f97316",side:"r",q:"귤한편 서귀포시 516로 387",approx:true,leg:4,go:["차량",60]},
-  {k:"place",id:"falls",n:6,name:"천지연폭포",lat:33.2469,lng:126.5545,addr:"제주 서귀포시 천지동 666-2",hs:"09:00–22:00 · 입장마감 21:20",col:"#f97316",side:"l",q:"천지연폭포",approx:false,leg:5,go:["차량",5]},
-  {k:"place",id:"hotel",n:7,name:"호텔공감공간",lat:33.24362,lng:126.56245,addr:"제주 서귀포시 솔동산로22번길 5",hs:"체크인 16:00 이후",col:"#f97316",side:"r",q:"호텔공감공간 서귀포 솔동산로22번길 5",approx:true,leg:6,go:["도보",15]},
-  {k:"place",id:"dinner",n:8,name:"천짓골식당",lat:33.2482,lng:126.5614,addr:"제주 서귀포시 중앙로41번길 4",hs:"17:30–21:30 · 17:10부터 입장 · 일 휴무",col:"#f97316",side:"l",q:"천짓골식당 서귀포 중앙로41번길 4",approx:false,leg:7,go:["도보",10]},
-  {k:"place",id:"woo",n:9,name:"우언트",lat:33.2434,lng:126.5627,addr:"제주 서귀포시 솔동산로22번길 11 2층",hs:"11:00–23:00 · 브레이크 15:00–17:00 · 라스트오더 14:00, 22:00",col:"#f97316",side:"r",q:"우언트 서귀포 솔동산로22번길 11",approx:false}
+  {k:"place",id:"airport",n:1,name:"제주국제공항",lat:33.5071,lng:126.4916,addr:"제주 제주시 공항로 2 제주국제공항",col:"#f97316",side:"r",q:"제주국제공항",approx:false,leg:0,go:["도보",10],pk:false},
+  {k:"place",id:"rent",n:2,name:"G car zone",lat:33.5003,lng:126.4871,addr:"제주시 공항서로 163",col:"#f97316",side:"l",q:"G car zone 제주 공항서로 163",approx:true,leg:1,go:["차량",10],pk:false},
+  {k:"place",id:"byejeju",n:3,name:"바이제주",lat:33.5092,lng:126.4784,addr:"제주 제주시 서해안로 626 A, B동",hs:"09:00–21:00",col:"#f97316",side:"r",q:"바이제주 서해안로 626",approx:true,leg:2,go:["차량",20],pk:true},
+  {k:"place",id:"lunch",n:4,name:"보말전복손칼국수",lat:33.4952,lng:126.5371,addr:"제주 제주시 남광북3길 30 1층",hs:"09:00–18:00 · 토 휴무",col:"#f97316",side:"l",q:"보말전복손칼국수 제주시 남광북3길 30",approx:true,leg:3,go:["차량",50],pk:true},
+  {k:"place",id:"orange",n:5,name:"카페 귤한편",lat:33.288,lng:126.5937,addr:"제주 서귀포시 516로 387",hs:"10:00–18:00 · 월 휴무",col:"#f97316",side:"r",q:"귤한편 서귀포시 516로 387",approx:true,leg:4,go:["차량",60],pk:true},
+  {k:"place",id:"falls",n:6,name:"천지연폭포",lat:33.2469,lng:126.5545,addr:"제주 서귀포시 천지동 666-2",hs:"09:00–22:00 · 입장마감 21:20",col:"#f97316",side:"l",q:"천지연폭포",approx:false,leg:5,go:["차량",5],pk:true},
+  {k:"place",id:"hotel",n:7,name:"호텔공감공간",lat:33.24362,lng:126.56245,addr:"제주 서귀포시 솔동산로22번길 5",hs:"체크인 16:00 이후",col:"#f97316",side:"r",q:"호텔공감공간 서귀포 솔동산로22번길 5",approx:true,leg:6,go:["도보",15],pk:false},
+  {k:"place",id:"dinner",n:8,name:"천짓골식당",lat:33.2482,lng:126.5614,addr:"제주 서귀포시 중앙로41번길 4",hs:"17:30–21:30 · 17:10부터 입장 · 일 휴무",col:"#f97316",side:"l",q:"천짓골식당 서귀포 중앙로41번길 4",approx:false,leg:7,go:["도보",10],pk:false},
+  {k:"place",id:"woo",n:9,name:"우언트",lat:33.2434,lng:126.5627,addr:"제주 서귀포시 솔동산로22번길 11 2층",hs:"11:00–23:00 · 브레이크 15:00–17:00 · 라스트오더 14:00, 22:00",col:"#f97316",side:"r",q:"우언트 서귀포 솔동산로22번길 11",approx:false,pk:false}
 ];
 var LEGS2=[
  {dur:125,dist:1342,enc:"5651,2430 5651,2451 5625,2444 5619,2446 5615,2494 5627,2497 5628,2491 5620,2489"},
@@ -185,6 +188,10 @@ $("#list").scrollLeft=0;
 }
 renderList();
 var detEl=$("#det");
+function pkIcon(on){
+ var c=on?"#38bdf8":"#9ca3af";
+ return'<svg class="pk" viewBox="0 0 28 21" role="img" aria-label="'+(on?"주차 가능":"주차 정보 없음")+'"><path d="M2.6 12.5 4.9 7.6C5.4 6.5 6.4 5.8 7.6 5.8h12.8c1.2 0 2.2.7 2.7 1.8l2.3 4.9c.4.1.6.4.6.8v3.2c0 .6-.5 1.1-1.1 1.1h-1.2a3 3 0 0 1-5.8 0H10.2a3 3 0 0 1-5.8 0H3.1c-.6 0-1.1-.5-1.1-1.1v-3.2c0-.4.2-.7.6-.8z" fill="'+c+'"/><text x="14" y="15.3" text-anchor="middle" font-size="9.5" font-weight="800" font-family="system-ui,sans-serif" fill="#fff">P</text></svg>';
+}
 function goLine(s){
  if(!s.go)return"";
  var arr=s.day===2?STOPS2:STOPS,nx=null,i;
@@ -196,7 +203,7 @@ function showDet(s){
  if(!s){detEl.classList.remove("show");return}
  var st=status(s);
  detEl.innerHTML='<button class="x" aria-label="닫기">×</button><h3><span class="badge">'+s.n+'</span>'+esc(s.name)+'</h3>'+
-  (s.hs?'<div class="meta"><span class="chip">'+esc(s.hs)+'</span></div>':"")+
+  ((s.hs||s.pk!==undefined)?'<div class="meta">'+(s.hs?'<span class="chip">'+esc(s.hs)+'</span>':"")+(s.pk!==undefined?pkIcon(s.pk):"")+'</div>':"")+
   '<div class="ad">'+esc(s.addr)+'</div>'+goLine(s)+
   '<div class="links"><a href="'+naver(s.q)+'" target="_blank" rel="noopener">네이버 지도</a></div>';
  detEl.querySelector(".x").addEventListener("click",function(){select(null)});
