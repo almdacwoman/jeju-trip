@@ -58,6 +58,17 @@ main::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;z-i
 .det .ad{margin-top:7px;font-size:12px;color:#475569}
 .det .schr{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px}.det .sc{font-size:11.5px;font-weight:700;line-height:15px;padding:2px 8px;border-radius:999px;white-space:nowrap}.det .sc.t{background:#e0ecff;color:#1e3a8a}.det .sc.r{background:#dcfce7;color:#166534}.det .sc.f{background:#ffedd5;color:#9a3412}.det .sc.n{background:#fee2e2;color:#991b1b}
 .det h3 .nm{min-width:0}.det h3 .sub{margin-left:6px;font-size:12px;font-weight:700;color:#64748b;letter-spacing:-.1px}.det .sc.p{background:#e0f2fe;color:#075985}
+.tab.fl{display:flex;align-items:center;justify-content:center;margin-right:3px;color:#475569}
+.flw{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.18);opacity:0;pointer-events:none;transition:opacity .2s}
+.flw.show{opacity:1;pointer-events:auto}
+.flb{position:relative;width:min(320px,calc(100% - 32px));border-radius:18px;padding:14px 16px 16px;background:rgba(255,255,255,.92);transform:scale(.96);transition:transform .2s}
+.flw.show .flb{transform:none}
+.flb h3{margin:0 0 10px;font-size:15px;letter-spacing:-.2px}
+.flb .x{position:absolute;top:8px;right:8px}
+.flb .fr{padding:10px 0;border-top:1px solid rgba(100,116,139,.22)}
+.flb .fd{font-size:12px;font-weight:700;color:#64748b}.flb .fd b{color:#1e3a8a;margin-right:6px}
+.flb .ft{margin-top:4px;font-size:16px;font-weight:800;color:#0f172a;letter-spacing:-.2px}
+.flb .fa{margin-top:2px;font-size:12px;color:#475569}
 .det .go{margin-top:3px}
 .lgl{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;color:#ff9a1f;font-size:11.5px;font-weight:800;letter-spacing:-.3px;text-shadow:0 0 3px rgba(0,0,0,.9),0 0 7px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.85);display:none}
 .det .nt{margin-top:3px;font-size:12px;color:#475569;line-height:1.45}
@@ -214,9 +225,10 @@ function gmap(q){return"https://www.google.com/maps/search/?api=1&query="+encode
 function legText(i){var L=LEGS[i];return Math.max(1,Math.round(L.dur/60))+"분 · "+(L.dist/1000).toFixed(1)+"km"}
 
 /* ===== 상단 일정 ===== */
-function renderTabs(){$("#tabs").innerHTML=DAYS.map(function(d){return'<button class="tab '+(d.id===cur?"on":"")+'" data-day="'+d.id+'" '+(d.has?"":"disabled")+'>'+d.label+'</button>'}).join("")}
+var PLANE='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" style="display:block"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>';
+function renderTabs(){$("#tabs").innerHTML='<button class="tab fl" id="flBtn" aria-label="항공권 정보">'+PLANE+'</button>'+DAYS.map(function(d){return'<button class="tab '+(d.id===cur?"on":"")+'" data-day="'+d.id+'" '+(d.has?"":"disabled")+'>'+d.label+'</button>'}).join("")}
 renderTabs();
-$("#tabs").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".tab");if(!b||b.disabled)return;var d=+b.dataset.day;if(d!==cur)setDay(d)});
+$("#tabs").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".tab");if(!b||b.disabled)return;if(b.id==="flBtn"){openFl();return}var d=+b.dataset.day;if(d!==cur)setDay(d)});
 function shortName(s){return s.name.replace(" 렌트카 수령","").replace("감귤체험 카페 · ","").replace(" 크리스마스박물관","").replace("카페 ","")}
 function renderList(){
 $("#list").innerHTML=(cur===1?STOPS:cur===2?STOPS2:cur===3?STOPS3:STOPS4).map(function(s,i,arr){
@@ -658,17 +670,33 @@ function fly(to,ms){
 function bindList(){
  document.querySelectorAll(".st.place").forEach(function(r){r.addEventListener("click",function(){select(r.dataset.id,{fly:true})})});
 }
+var flEl=null;
+function openFl(){
+ if(!flEl){
+  flEl=document.createElement("div");flEl.className="flw";
+  flEl.innerHTML='<div class="flb glass" role="dialog" aria-label="항공권 정보"><button class="x" aria-label="닫기">×</button><h3>항공권 정보</h3>'+
+   '<div class="fr"><div class="fd"><b>가는 편</b>12/15(화)</div><div class="ft">10:40 GMP ~ 11:55 CJU</div><div class="fa">트리니티항공</div></div>'+
+   '<div class="fr"><div class="fd"><b>오는 편</b>12/18(금)</div><div class="ft">19:55 CJU ~ 21:10 GMP</div><div class="fa">트리니티항공</div></div></div>';
+  detEl.parentNode.appendChild(flEl);
+  flEl.addEventListener("click",function(e){if(e.target===flEl||e.target.closest(".x"))closeFl()});
+ }
+ void flEl.offsetWidth;flEl.classList.add("show");
+}
+function closeFl(){if(flEl)flEl.classList.remove("show")}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeFl()});
+var prevCam=null;
 function select(id,o){
  o=o||{};selId=id;if(id)touched=true;
  document.querySelectorAll(".st.place").forEach(function(r){r.classList.toggle("on",r.dataset.id===id)});
  var el=id&&document.querySelector('.st.place[data-id="'+id+'"]');
  if(el&&el.scrollIntoView)el.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
  showDet(id?byId[id]:null);
- if(id&&o.fly&&gl){var p=byId[id];fly({tx:p.x,tz:p.z,dist:MQ.matches?3.6:2.6,pitch:0.98,yaw:0.1},1000)}
+ if(!id&&prevCam&&gl){fly(prevCam,800);prevCam=null}
+ if(id&&o.fly&&gl){if(!prevCam)prevCam={tx:cam.tx,tz:cam.tz,dist:cam.dist,pitch:cam.pitch,yaw:cam.yaw};var p=byId[id];fly({tx:p.x,tz:p.z,dist:MQ.matches?3.6:2.6,pitch:0.98,yaw:0.1},1000)}
  dirty=true;
 }
 function setDay(d){
- cur=d;selId=null;showDet(null);renderTabs();renderList();bindList();
+ cur=d;selId=null;prevCam=null;showDet(null);renderTabs();renderList();bindList();
  document.querySelectorAll(".st.place").forEach(function(r){r.classList.remove("on")});
  if(gl){legPts=legPtsD[cur]||[];tw=null;fitAll();touched=false;dirty=true}
 }
@@ -692,7 +720,7 @@ function pan(dx,dy){
 function zoom(f){cam.dist=Math.max(1.2,Math.min(300,cam.dist*f))}
 glc.addEventListener("contextmenu",function(e){e.preventDefault()});
 stage.addEventListener("pointerdown",function(e){
- if(e.target.closest&&e.target.closest(".mk,.pill,.tools,.compass,.bar,.dock,.det"))return;
+ if(e.target.closest&&e.target.closest(".mk,.pill,.tools,.compass,.bar,.dock,.det,.flw"))return;
  try{stage.setPointerCapture(e.pointerId)}catch(_){}
  ptrs[e.pointerId]={x:e.clientX,y:e.clientY,b:e.button};tw=null;touched=true;
 });
