@@ -642,18 +642,20 @@ stage.addEventListener("pointermove",function(e){
  if(ids.length===1){
   var dx=e.clientX-p.x,dy=e.clientY-p.y;
   if(p.b===2||e.shiftKey||e.ctrlKey||e.metaKey)pan(dx,dy);
-  else{cam.yaw-=dx*0.006;cam.pitch=Math.max(0.2,Math.min(1.45,cam.pitch+dy*0.005))}
+  else{cam.yaw-=dx*0.009;cam.pitch=Math.max(0.2,Math.min(1.45,cam.pitch+dy*0.005))}
  }else if(ids.length===2){
   var o=ptrs[ids[0]===String(e.pointerId)?ids[1]:ids[0]];
   var pd=Math.hypot(p.x-o.x,p.y-o.y),pmx=(p.x+o.x)/2,pmy=(p.y+o.y)/2;
   var nd=Math.hypot(e.clientX-o.x,e.clientY-o.y),nmx=(e.clientX+o.x)/2,nmy=(e.clientY+o.y)/2;
   if(pd>0&&nd>0)zoom(pd/nd);
+  if(pd>30&&nd>30){var pa=Math.atan2(p.y-o.y,p.x-o.x),na=Math.atan2(e.clientY-o.y,e.clientX-o.x),da=na-pa;da=Math.atan2(Math.sin(da),Math.cos(da));cam.yaw+=da}
   pan(nmx-pmx,nmy-pmy);
  }
  p.x=e.clientX;p.y=e.clientY;dirty=true;
 });
 function up(e){delete ptrs[e.pointerId]}
 stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+["gesturestart","gesturechange","gestureend"].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},{passive:false})});
 stage.addEventListener("wheel",function(e){e.preventDefault();zoom(Math.exp(e.deltaY*0.0014));tw=null;dirty=true},{passive:false});
 window.addEventListener("resize",function(){resize();if(!touched)fitAll();});
 
