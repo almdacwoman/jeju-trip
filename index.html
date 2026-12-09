@@ -56,6 +56,7 @@ main::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;z-i
 .chip.unk{background:#fef3c7;color:#92400e}
 .chip.bad{background:#fee2e2;color:#991b1b}
 .det .ad{margin-top:7px;font-size:12px;color:#475569}
+.det .schr{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px}.det .sc{font-size:11.5px;font-weight:700;line-height:15px;padding:2px 8px;border-radius:999px;white-space:nowrap}.det .sc.t{background:#e0ecff;color:#1e3a8a}.det .sc.r{background:#dcfce7;color:#166534}.det .sc.f{background:#ffedd5;color:#9a3412}.det .sc.n{background:#fee2e2;color:#991b1b}
 .det .go{margin-top:3px}
 .lgl{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;color:#ff9a1f;font-size:11.5px;font-weight:800;letter-spacing:-.3px;text-shadow:0 0 3px rgba(0,0,0,.9),0 0 7px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.85);display:none}
 .det .nt{margin-top:3px;font-size:12px;color:#475569;line-height:1.45}
@@ -126,15 +127,15 @@ var LEGS=[
 ];
 var LEGCOL=["#2563eb","#2563eb","#7c3aed","#f97316","#f97316","#f97316"];
 var STOPS=[
-  {k:"place",id:"airport",n:1,name:"제주국제공항",lat:33.5071,lng:126.4916,addr:"제주 제주시 공항로 2 제주국제공항",col:"#f97316",side:"r",q:"제주국제공항",approx:false,leg:0,go:["도보",10]},
-  {k:"place",id:"rent",n:2,name:"G car zone",lat:33.5003,lng:126.4871,addr:"제주시 공항서로 163",col:"#f97316",side:"l",q:"G car zone 제주 공항서로 163",approx:true,leg:1,go:["차량",10]},
-  {k:"place",id:"byejeju",n:3,name:"바이제주",lat:33.5092,lng:126.4784,addr:"제주 제주시 서해안로 626 A, B동",hs:"09:00–21:00",col:"#f97316",side:"r",q:"바이제주 서해안로 626",approx:true,leg:2,go:["차량",20],pk:true},
-  {k:"place",id:"lunch",n:4,name:"보말전복손칼국수",lat:33.4952,lng:126.5371,addr:"제주 제주시 남광북3길 30 1층",hs:"09:00–18:00 · 토 휴무",col:"#f97316",side:"l",q:"보말전복손칼국수 제주시 남광북3길 30",approx:true,leg:3,go:["차량",50],pk:true},
-  {k:"place",id:"orange",n:5,name:"카페 귤한편",lat:33.288,lng:126.5937,addr:"제주 서귀포시 516로 387",hs:"10:00–18:00 · 월 휴무",col:"#f97316",side:"r",q:"귤한편 서귀포시 516로 387",approx:true,leg:4,go:["차량",60],pk:true},
-  {k:"place",id:"falls",n:6,name:"천지연폭포",lat:33.2469,lng:126.5545,addr:"제주 서귀포시 천지동 666-2",hs:"09:00–22:00 · 입장마감 21:20",col:"#f97316",side:"l",q:"천지연폭포",approx:false,leg:5,go:["차량",5],pk:true},
-  {k:"place",id:"hotel",n:7,name:"호텔공감공간",lat:33.24362,lng:126.56245,addr:"제주 서귀포시 솔동산로22번길 5",hs:"체크인 16:00 이후",col:"#f97316",side:"r",q:"호텔공감공간 서귀포 솔동산로22번길 5",approx:true,leg:6,go:["도보",15],pk:true},
-  {k:"place",id:"dinner",n:8,name:"천짓골식당",lat:33.2482,lng:126.5614,addr:"제주 서귀포시 중앙로41번길 4",hs:"17:30–21:30 · 17:10부터 입장 · 일 휴무",col:"#f97316",side:"l",q:"천짓골식당 서귀포 중앙로41번길 4",approx:false,leg:7,go:["도보",10]},
-  {k:"place",id:"woo",n:9,name:"우언트",lat:33.2434,lng:126.5627,addr:"제주 서귀포시 솔동산로22번길 11 2층",hs:"11:00–23:00 · 브레이크 15:00–17:00 · 라스트오더 14:00, 22:00",col:"#f97316",side:"r",q:"우언트 서귀포 솔동산로22번길 11",approx:false}
+  {k:"place",id:"airport",n:1,name:"제주국제공항",lat:33.5071,lng:126.4916,addr:"제주 제주시 공항로 2 제주국제공항",col:"#f97316",side:"r",q:"제주국제공항",approx:false,leg:0,go:["도보",10],note:"김포 10:40 출발 → 제주 11:55 도착"},
+  {k:"place",id:"rent",n:2,name:"G car zone",lat:33.5003,lng:126.4871,addr:"제주시 공항서로 163",col:"#f97316",side:"l",q:"G car zone 제주 공항서로 163",approx:true,leg:1,go:["차량",10],arr:"12:30"},
+  {k:"place",id:"byejeju",n:3,name:"바이제주",lat:33.5092,lng:126.4784,addr:"제주 제주시 서해안로 626 A, B동",hs:"09:00–21:00",col:"#f97316",side:"r",q:"바이제주 서해안로 626",approx:true,leg:2,go:["차량",20],pk:true,arr:"12:40",dep:"13:00"},
+  {k:"place",id:"lunch",n:4,name:"보말전복손칼국수",lat:33.4952,lng:126.5371,addr:"제주 제주시 남광북3길 30 1층",hs:"09:00–18:00 · 토 휴무",col:"#f97316",side:"l",q:"보말전복손칼국수 제주시 남광북3길 30",approx:true,leg:3,go:["차량",50],pk:true,arr:"13:30",dep:"14:00",note:"웨이팅 위험"},
+  {k:"place",id:"orange",n:5,name:"카페 귤한편",lat:33.288,lng:126.5937,addr:"제주 서귀포시 516로 387",hs:"10:00–18:00 · 월 휴무",col:"#f97316",side:"r",q:"귤한편 서귀포시 516로 387",approx:true,leg:4,go:["차량",60],pk:true,arr:"15:00",dep:"16:00",fee:"체험료 ₩15,000"},
+  {k:"place",id:"falls",n:6,name:"천지연폭포",lat:33.2469,lng:126.5545,addr:"제주 서귀포시 천지동 666-2",hs:"09:00–22:00 · 입장마감 21:20",col:"#f97316",side:"l",q:"천지연폭포",approx:false,leg:5,go:["차량",5],pk:true,arr:"17:00",dep:"17:30",fee:"입장료 ₩2,000"},
+  {k:"place",id:"hotel",n:7,name:"호텔공감공간",lat:33.24362,lng:126.56245,addr:"제주 서귀포시 솔동산로22번길 5",hs:"체크인 16:00 이후",col:"#f97316",side:"r",q:"호텔공감공간 서귀포 솔동산로22번길 5",approx:true,leg:6,go:["도보",15],pk:true,arr:"17:35",dep:"18:00"},
+  {k:"place",id:"dinner",n:8,name:"천짓골식당",lat:33.2482,lng:126.5614,addr:"제주 서귀포시 중앙로41번길 4",hs:"17:30–21:30 · 17:10부터 입장 · 일 휴무",col:"#f97316",side:"l",q:"천짓골식당 서귀포 중앙로41번길 4",approx:false,leg:7,go:["도보",10],arr:"18:15",dep:"19:30"},
+  {k:"place",id:"woo",n:9,name:"우언트",lat:33.2434,lng:126.5627,addr:"제주 서귀포시 솔동산로22번길 11 2층",hs:"11:00–23:00 · 브레이크 15:00–17:00 · 라스트오더 14:00, 22:00",col:"#f97316",side:"r",q:"우언트 서귀포 솔동산로22번길 11",approx:false,arr:"19:40"}
 ];
 var LEGS2=[
  {dur:43,dist:287,enc:"5625,2436 5640,2428 5651,2430"},
@@ -146,14 +147,14 @@ var LEGS2=[
  {dur:485,dist:6063,enc:"2939,2526 2936,2523 2935,2506 2835,2500 2768,2476 2759,2471 2725,2437 2697,2390 2654,2336 2631,2318 2598,2281 2552,2239 2536,2211 2517,2204 2507,2186 2502,2183 2501,2178"}
 ];
 var STOPS2=[
-  {k:"place",id:"d2h",n:1,name:"호텔공감공간",lat:33.24362,lng:126.56245,addr:"제주 서귀포시 솔동산로22번길 5",hs:"체크아웃 11:00까지",col:"#f97316",side:"r",q:"호텔공감공간 서귀포 솔동산로22번길 5",approx:false,pk:true,go:["도보",5],leg:0},
-  {k:"place",id:"d2a",n:2,name:"솔동산고기국수",lat:33.24298,lng:126.56519,addr:"제주 서귀포시 부두로 23 1층",hs:"09:00–17:00 · 라스트오더 16:30 · 화 휴무",col:"#f97316",side:"l",q:"솔동산고기국수 서귀포 부두로 23",approx:false,go:["차량",10],leg:1},
-  {k:"place",id:"d2b",n:3,name:"제로정류장",lat:33.24908,lng:126.56198,addr:"제주 서귀포시 중앙로 50 1층",hs:"08:00–22:00",col:"#f97316",side:"r",q:"제로정류장 서귀포 중앙로 50",approx:false,pk:true,go:["차량",40],leg:2},
-  {k:"place",id:"d2e",n:4,name:"바이나흐튼 크리스마스박물관",lat:33.25355,lng:126.2875,addr:"제주 서귀포시 안덕면 평화로 654",hs:"10:30–20:00",col:"#f97316",side:"l",q:"바이나흐튼 크리스마스박물관 안덕면 평화로 654",approx:false,pk:true,go:["차량",15],leg:3},
-  {k:"place",id:"d2d",n:5,name:"욜다",lat:33.27,lng:126.4125,addr:"제주 서귀포시 색달중앙로 192 1층",hs:"11:30–22:00 · 브레이크 15:30–17:00 · 라스트오더 21:00",col:"#f97316",side:"r",q:"욜다 서귀포시 색달중앙로 192",approx:true,pk:true,go:["차량",10],leg:4},
-  {k:"place",id:"d2c",n:6,name:"카멜리아힐",lat:33.29083,lng:126.36992,addr:"제주 서귀포시 안덕면 병악로 166",hs:"08:30–18:00 · 입장마감 17:00",col:"#f97316",side:"l",q:"카멜리아힐 제주 안덕면 병악로 166",approx:false,pk:true,go:["차량",20],leg:5},
-  {k:"place",id:"d2j",n:7,name:"조이하우스",lat:33.2526,lng:126.2939,addr:"제주 서귀포시 대정읍 일주서로2100번길 49",hs:"체크인 16:00 이후",col:"#f97316",side:"r",q:"조이하우스 대정읍 일주서로2100번길 49",approx:true,pk:true,go:["택시",15],leg:6},
-  {k:"place",id:"d2f",n:8,name:"만선식당",lat:33.21785,lng:126.24993,addr:"제주 서귀포시 대정읍 하모항구로 44",hs:"10:00–21:00 · 라스트오더 20:00",col:"#f97316",side:"l",q:"만선식당 대정읍 하모항구로 44",approx:false}
+  {k:"place",id:"d2h",n:1,name:"호텔공감공간",lat:33.24362,lng:126.56245,addr:"제주 서귀포시 솔동산로22번길 5",hs:"체크아웃 11:00까지",col:"#f97316",side:"r",q:"호텔공감공간 서귀포 솔동산로22번길 5",approx:false,pk:true,go:["도보",5],leg:0,dep:"09:50"},
+  {k:"place",id:"d2a",n:2,name:"솔동산고기국수",lat:33.24298,lng:126.56519,addr:"제주 서귀포시 부두로 23 1층",hs:"09:00–17:00 · 라스트오더 16:30 · 화 휴무",col:"#f97316",side:"l",q:"솔동산고기국수 서귀포 부두로 23",approx:false,go:["차량",10],leg:1,arr:"09:55",dep:"10:30",rsv:"10:00 예약 완료"},
+  {k:"place",id:"d2b",n:3,name:"제로정류장",lat:33.24908,lng:126.56198,addr:"제주 서귀포시 중앙로 50 1층",hs:"08:00–22:00",col:"#f97316",side:"r",q:"제로정류장 서귀포 중앙로 50",approx:false,pk:true,go:["차량",40],leg:2,arr:"10:40",dep:"11:00"},
+  {k:"place",id:"d2e",n:4,name:"바이나흐튼 크리스마스박물관",lat:33.25355,lng:126.2875,addr:"제주 서귀포시 안덕면 평화로 654",hs:"10:30–20:00",col:"#f97316",side:"l",q:"바이나흐튼 크리스마스박물관 안덕면 평화로 654",approx:false,pk:true,go:["차량",15],leg:3,arr:"11:40",dep:"12:40",fee:"입장료 ₩1,000"},
+  {k:"place",id:"d2d",n:5,name:"욜다",lat:33.27,lng:126.4125,addr:"제주 서귀포시 색달중앙로 192 1층",hs:"11:30–22:00 · 브레이크 15:30–17:00 · 라스트오더 21:00",col:"#f97316",side:"r",q:"욜다 서귀포시 색달중앙로 192",approx:true,pk:true,go:["차량",10],leg:4,arr:"12:55",dep:"15:30",rsv:"13:30 예약 완료"},
+  {k:"place",id:"d2c",n:6,name:"카멜리아힐",lat:33.29083,lng:126.36992,addr:"제주 서귀포시 안덕면 병악로 166",hs:"08:30–18:00 · 입장마감 17:00",col:"#f97316",side:"l",q:"카멜리아힐 제주 안덕면 병악로 166",approx:false,pk:true,go:["차량",20],leg:5,arr:"15:40",dep:"16:40",fee:"입장료 ₩12,000"},
+  {k:"place",id:"d2j",n:7,name:"조이하우스",lat:33.2526,lng:126.2939,addr:"제주 서귀포시 대정읍 일주서로2100번길 49",hs:"체크인 16:00 이후",col:"#f97316",side:"r",q:"조이하우스 대정읍 일주서로2100번길 49",approx:true,pk:true,go:["택시",15],leg:6,arr:"17:00",dep:"17:30"},
+  {k:"place",id:"d2f",n:8,name:"만선식당",lat:33.21785,lng:126.24993,addr:"제주 서귀포시 대정읍 하모항구로 44",hs:"10:00–21:00 · 라스트오더 20:00",col:"#f97316",side:"l",q:"만선식당 대정읍 하모항구로 44",approx:false,arr:"17:45"}
 ];
 var DAYS=[{id:1,label:"1일차",date:"12/15 (화)",has:true},{id:2,label:"2일차",date:"12/16 (수)",has:true},{id:3,label:"3일차",date:"12/17 (목)"},{id:4,label:"4일차",date:"12/18 (금)"}];
 var cur=1;
@@ -203,12 +204,22 @@ function goLine(s){
  if(!nx)return"";
  return'<div class="ad go">'+esc(shortName(nx))+'까지 '+s.go[0]+' 약 '+s.go[1]+'분</div>';
 }
+function schRow(s){
+ var c=[];
+ if(s.arr&&s.dep&&s.arr!==s.dep)c.push('<span class="sc t">'+s.arr+' 도착 · '+s.dep+' 출발</span>');
+ else if(s.arr)c.push('<span class="sc t">'+s.arr+' 도착</span>');
+ else if(s.dep)c.push('<span class="sc t">'+s.dep+' 출발</span>');
+ if(s.rsv)c.push('<span class="sc r">'+esc(s.rsv)+'</span>');
+ if(s.fee)c.push('<span class="sc f">'+esc(s.fee)+'</span>');
+ if(s.note)c.push('<span class="sc n">'+esc(s.note)+'</span>');
+ return c.length?'<div class="schr">'+c.join("")+'</div>':"";
+}
 function showDet(s){
  if(!s){detEl.classList.remove("show");return}
  var st=status(s);
  detEl.innerHTML='<button class="x" aria-label="닫기">×</button><h3><span class="badge">'+s.n+'</span>'+esc(s.name)+'</h3>'+
   ((s.hs||s.pk!==undefined)?'<div class="meta">'+(s.hs?'<span class="chip">'+esc(s.hs)+'</span>':"")+(s.pk!==undefined?pkIcon(s.pk):"")+'</div>':"")+
-  '<div class="ad">'+esc(s.addr)+'</div>'+goLine(s)+
+  schRow(s)+'<div class="ad">'+esc(s.addr)+'</div>'+goLine(s)+
   '<div class="links"><a href="'+naver(s.q)+'" target="_blank" rel="noopener">네이버 지도</a></div>';
  detEl.querySelector(".x").addEventListener("click",function(){select(null)});
  detEl.classList.add("show");
